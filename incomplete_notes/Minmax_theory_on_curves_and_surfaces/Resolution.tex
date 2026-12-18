@@ -1,0 +1,81 @@
+\subsection{The unparameterized curve space $\Sigma \mathbf{S}^2$}
+
+With the embedded curve shortening process $\tilde{D}$ established, we can study the topology of the space of curves. Let $\Lambda M$ denote the space of piecewise continuously differentiable embedded closed curves. 
+
+The group $\mathbf{S}^1$ acts on $\Lambda M$ by shifting the parameterization, and $\mathbb{Z}_2$ acts by reversing the orientation. Together, this gives an $O(2)$ action on $\Lambda M$. The energy function $E$ is invariant under this action, so it descends to the quotient space $\Sigma M = \Lambda M / O(2)$, representing the space of unparameterized, unoriented embedded closed curves. 
+
+When $M$ is diffeomorphic to $\mathbf{S}^2$, we investigate the subset $\Gamma(\mathbf{S}^2) \subset \Sigma \mathbf{S}^2$ of geodesic circles, i.e., a circle being the non-empty intersection of an affine plane with $\mathbf{S}^2$. Let $\Delta(\mathbf{S}^2)$ be the set of great circles. Identifying a great circle with its normal line through the origin yields a homeomorphism $\Delta(\mathbf{S}^2) \cong \mathbb{RP}^2$. Each circle can be assigned a uniquely determined parallel great circle, giving a map $\pi: \Gamma(\mathbf{S}^2) \to \Delta(\mathbf{S}^2)$. 
+
+Topologically, $\pi$ is exactly the disk bundle of the canonical bundle over $\mathbb{RP}^2$. Let $\Gamma^0(\mathbf{S}^2)$ denote the point circles (circles of length 0). By the Thom isomorphism, we obtain the homology groups with $\mathbb{Z}_2$ coefficients:
+\begin{lemma} \label{lem:thom_isomorphism}
+For the disk bundle $\pi: \Gamma(\mathbf{S}^2) \to \Delta(\mathbf{S}^2)$, the relative homology groups are given by
+\[
+H_i(\Gamma(\mathbf{S}^2), \Gamma^0(\mathbf{S}^2); \mathbb{Z}_2) \cong \mathbb{Z}_2 \quad \text{for } i = 1, 2, 3 \, .
+\]
+\end{lemma}
+
+Let $G(l)$ denote the set of embedded closed geodesics of energy $l$. We have the following fundamental theorem regarding the deformation:
+
+\begin{theorem}[Ballmann, \cite{ballmann1978der}] \label{thm:ballmann_deformation}
+Let $l > 0$, and let $U$ be an open neighborhood of $G(l)$ in $\Sigma M$. (If $G(l) = \emptyset$, we may choose $U = \emptyset$). Then there exists an $\alpha > 0$ such that the deformation map $D'$ associated with the deformation $\tilde{D}$ pushes the sublevel set $\Sigma^{l+\alpha} M$ into $U \cup \Sigma^{l-\alpha} M$.
+\end{theorem}
+\begin{proof}
+The global deformation map $D'$ is constructed by composing a finite number $n$ of local partial deformations, weighted by a continuous partition of unity $\{h_i\}_{i=1}^n$. We select nested neighborhoods $U = U_0 \supset U_1 \supset \dots \supset U_n$ around $G(l)$ such that the $i$-th partial deformation mapping out of $U_i$ always lands within $U_{i-1}$. Outside of the smallest neighborhood $U_n$, the set of curves with bounded energy is strictly bounded away from the critical set $G(l)$. By the strict uniform decrease of energy for non-geodesic curves, there exists an $\alpha > 0$ such that the full deformation $\tilde{D}$ drops the energy by at least $2\alpha$ for any curve outside $U_n$.
+
+For any curve $c \in \Sigma^{l+\alpha}M$, we trace its path under the sequence of partial deformations constructing $D'$:
+\begin{itemize}
+    \item If the curve never enters the neighborhood $U_{n-1}$ during any partial step, then all $h_i(x) = 1$, and the full deformation $\tilde{D}$ is applied. The energy strictly drops by at least $2\alpha$, so $E(D'(c)) \leq l + \alpha - 2\alpha = l - \alpha$. Thus, $D'(c) \in \Sigma^{l-\alpha}M$.
+    \item If the curve does enter $U_{n-1}$ at some intermediate step, then by the construction of the nested neighborhoods, subsequent partial deformations will keep the curve from escaping $U_0 = U$. Thus, $D'(c) \in U$.
+\end{itemize}
+In either case, the final deformed curve lies in $U \cup \Sigma^{l-\alpha}M$, which completes the proof.
+\end{proof}
+
+\begin{theorem}[Lusternik--Schnirelmann Theorem for $\mathbf{S}^2$] \label{thm:ls_three_geodesics}
+Every Riemannian metric on $\mathbf{S}^2$ admits at least three distinct embedded closed geodesics.
+\end{theorem}
+
+\begin{proof}
+Theorem \ref{thm:ballmann_deformation} guarantees that the topological non-triviality of the classes in $\Sigma \mathbf{S}^2$ will strictly enforce the existence of critical points (embedded closed geodesics) at the corresponding min-max energy levels.
+
+The Thom isomorphism construction (Lemma \ref{lem:thom_isomorphism}) ensures that the generator $1 \in H_1(\Gamma(\mathbf{S}^2), \Gamma^0(\mathbf{S}^2))$ is represented by a cycle consisting of all circles parallel to a fixed great circle. Let us denote the three non-trivial homology classes by $v_1, v_2, v_3$, where $v_k \in H_k(\Gamma(\mathbf{S}^2), \Gamma^0(\mathbf{S}^2); \mathbb{Z}_2)$. 
+
+If $\tau \in H^1(\Gamma(\mathbf{S}^2), \Gamma^0(\mathbf{S}^2); \mathbb{Z}_2)$ is the mod 2 Thom class of the line bundle $\pi$, the cap product with $\tau$ yields isomorphisms between the homology groups. Specifically, it relates these classes by:
+\[
+\tau \cap v_3 = v_2, \quad \tau \cap v_2 = v_1 \, .
+\]
+The subspace $\Gamma(\mathbf{S}^2)$ acts as an explicit finite-dimensional ``model space'' for sweepouts. The topological validity of using this simple subspace relies on a profound result in differential topology: Smale's Theorem \cite{smale1958diffeomorphisms}. Smale proved that the diffeomorphism group $\operatorname{Diff}(\mathbf{S}^2)$ deformation retracts to the orthogonal group $O(3)$. 
+
+However, one must be careful when applying Smale's Theorem directly, because the full space of curves $\Sigma \mathbf{S}^2$ and the subspace $\Gamma(\mathbf{S}^2)$ both allow for degenerate curves (i.e., point curves of length zero). Smale's theorem strictly implies that the space of \textit{non-degenerate} unparameterized embedded closed curves $\Sigma^* \mathbf{S}^2$ deformation retracts onto the space of \textit{non-degenerate} round circles $\Gamma^*(\mathbf{S}^2)$. By continuously extending this retraction to the degenerate boundary (mapping small shrinking curves to point circles $\Gamma^0(\mathbf{S}^2)$), the full space $\Sigma \mathbf{S}^2$ deformation retracts onto the finite-dimensional space of round circles $\Gamma(\mathbf{S}^2)$.
+
+This deformation retraction ensures that the inclusion map of the topological pairs $(\Gamma(\mathbf{S}^2), \Gamma^0(\mathbf{S}^2)) \hookrightarrow (\Sigma \mathbf{S}^2, \Sigma^0 \mathbf{S}^2)$ induces a full isomorphism on relative homology. Consequently, the classes $v_k$ define non-trivial homology classes in the full space of curves, which allow us to define three min-max critical values:
+\[
+l(v_i) = \inf_{[A] \in v_i} \max_{[c] \in [A]} E(c) \quad \text{for } i = 1, 2, 3 \, ,
+\]
+where the infimum is taken over all relative cycles $[A]$ in $\Sigma \mathbf{S}^2$ representing the class $v_i$. Because each class is obtained from the previous via the cap product, any representative cycle of $v_{i+1}$ inherently contains a representative cycle of $v_i$. Thus, the critical values are ordered:
+\[
+l(v_1) \leq l(v_2) \leq l(v_3) \, .
+\]
+Since $l(v_1) > 0$, these energy levels correspond to embedded closed geodesics. 
+
+To prove that there are at least three \textit{distinct} geodesics, we employ an elegant limit argument inspired by the recent work of Wang and Zhou \cite{wang2023existence} on minimal spheres. We first consider the case where the metric $g$ is \textit{bumpy}. By Abraham's bumpy metric theorem, for a generic metric $g$, all closed geodesics are non-degenerate and strictly isolated. Therefore, the set $G(l)$ of embedded closed geodesics at any energy level $l$ is finite.
+
+Under this finiteness assumption, if any two critical values were to coincide, say $l(v_k) = l(v_{k+1}) = l$, we could cover the finite set $G(l)$ with small contractible open neighborhoods $U_j$. Their union $U = \bigcup_j U_j$ is contractible, meaning the cohomology class $\tau$ vanishes on $U$. By the deformation theorem (Theorem \ref{thm:ballmann_deformation}), there exists an $\alpha > 0$ and a deformation map $D'$ pushing a cycle $A \in v_{k+1}$ into $U \cup \Sigma^{l-\alpha}\mathbf{S}^2$. Taking the cap product $\tau \cap D'(A)$ yields a cycle for the lower class $v_k$ whose geometric support lies entirely within $\Sigma^{l-\alpha}\mathbf{S}^2$. This forces the min-max value to strictly drop ($l(v_k) \leq l - \alpha < l$), directly contradicting our assumption. Thus, for a bumpy metric, the min-max values must be strictly ordered:
+\[
+l(v_1) < l(v_2) < l(v_3) \, .
+\]
+Because the energies are strictly distinct, any bumpy metric admits at least three strictly distinct embedded closed geodesics.
+
+For an arbitrary metric $g$, we choose a sequence of bumpy metrics $g_n$ converging smoothly to $g$. For each $n$, there exist three distinct embedded closed geodesics $\gamma_{1,n}, \gamma_{2,n}, \gamma_{3,n}$ corresponding to the strictly ordered min-max values of $g_n$. By compactness, as $n \to \infty$, these sequences converge (up to subsequence) to embedded closed geodesics $\gamma_1, \gamma_2, \gamma_3$ for the limit metric $g$. 
+
+If these three limit geodesics are distinct, the theorem is proved. If two of them collapse to the same geometric curve, their energies must coincide, yielding $l_g(v_1) = l_g(v_2) = l$. However, applying the exact topological contradiction established above directly to $g$, the coincidence of these min-max values strictly prohibits the critical set $G_g(l)$ from being finite. Therefore, if the geodesics collapse, $g$ must admit infinitely many embedded closed geodesics. In all cases, every Riemannian metric on $\mathbf{S}^2$ admits at least three distinct embedded closed geodesics.
+\end{proof}
+
+\begin{remark}[Generalization to minimal spheres in $\mathbf{S}^3$]
+It is incredibly illuminating to observe how this exact topological machinery scales up to higher dimensions, specifically in the recent resolution of the existence of four minimal spheres in $\mathbf{S}^3$ by Wang and Zhou \cite{wang2023existence}. 
+
+In their setting, the objects of interest are minimal 2-spheres in a 3-sphere (instead of 1-spheres in a 2-sphere). The space of unparameterized embedded 2-spheres $\Sigma \mathbf{S}^3$ is analyzed. Just as we relied on Smale's theorem ($\operatorname{Diff}(\mathbf{S}^2) \simeq O(3)$), Wang and Zhou rely on Hatcher's proof of the Smale conjecture, which states that $\operatorname{Diff}(\mathbf{S}^3)$ deformation retracts to $O(4)$. 
+
+Consequently, the infinite-dimensional space of 2-spheres deformation retracts onto the finite-dimensional model space of round 2-spheres, $\Gamma(\mathbf{S}^3)$. The space of great 2-spheres in $\mathbf{S}^3$ is identified by their normal lines in $\mathbb{R}^4$, yielding $\Delta(\mathbf{S}^3) \cong \mathbb{RP}^3$. The space of all round 2-spheres $\Gamma(\mathbf{S}^3)$ forms a disk bundle over $\mathbb{RP}^3$. 
+
+Applying the Thom isomorphism to this bundle over $\mathbb{RP}^3$ yields \textit{four} non-trivial relative homology classes ($H_i \cong \mathbb{Z}_2$ for $i=1,2,3,4$). This generates four min-max critical values $l(v_1) \leq l(v_2) \leq l(v_3) \leq l(v_4)$, which ultimately guarantee the existence of at least four minimal 2-spheres in $\mathbf{S}^3$ (with a bumpy metric), perfectly mirroring the Lusternik-Schnirelmann theorem for closed geodesics.
+\end{remark}

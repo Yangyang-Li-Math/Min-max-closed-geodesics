@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" preserveAspectRatio="xMidYMid meet"
+     font-family="Georgia, serif" font-size="16" font-style="italic">
+  <style>
+    /* Colours follow the reader's Obsidian theme and fall back to fixed values
+       so the figure still reads outside Obsidian — on GitHub, or once these are
+       exported. `currentColor` carries the text colour into every stroke that
+       has no colour of its own. */
+    svg { color: var(--text-normal, #333); }
+    .ink    { fill: none; stroke: currentColor; stroke-width: 1.4; }
+    .thin   { fill: none; stroke: currentColor; stroke-width: 1; opacity: .45; }
+    .good   { fill: none; stroke: var(--color-cyan,   #14a5a0); stroke-width: 2.6; }
+    .bad    { fill: none; stroke: var(--color-red,    #c4553c); stroke-width: 2.6; }
+    .key    { fill: none; stroke: var(--color-orange, #c46c3c); stroke-width: 3.2; stroke-linecap: round; }
+    .alt    { fill: none; stroke: var(--color-blue,   #3e7cb4); stroke-width: 2.4; }
+    .fillbad  { fill: var(--color-red,   #c4553c); }
+    .fillkey  { fill: var(--color-orange,#c46c3c); }
+    .wash   { fill: var(--color-orange, #c46c3c); opacity: .13; stroke: none; }
+    .dash   { stroke-dasharray: 6 5; }
+    text    { fill: currentColor; font-style: normal; font-size: 15px; }
+    .lbl    { font-style: italic; font-size: 17px; }
+    .mute   { opacity: .6; font-size: 13px; }
+  </style>
+  <desc>A tubular neighbourhood of a curve whose normal bundle is the Mobius
+  bundle. Its boundary is one connected curve, and it runs along the core
+  twice.</desc>
+
+  <g id="band">
+    <rect class="ink" x="90" y="128" width="600" height="124" fill="none"/>
+  </g>
+  <g id="core">
+    <line class="thin dash" x1="90" y1="190" x2="690" y2="190"/>
+  </g>
+  <g id="identification">
+    <path class="alt" d="M90,128 l-22,0 m0,0 l0,124 l22,0"/>
+    <path class="alt" d="M690,128 l22,0 m0,0 l0,124 l-22,0"/>
+    <text x="390" y="112" text-anchor="middle" class="mute">the two ends are glued with a flip</text>
+  </g>
+  <g id="boundary">
+    <path class="key" d="M90,128 L690,128"/>
+    <path class="key" d="M90,252 L690,252"/>
+    <path class="key dash" d="M690,128 C736,128 736,252 690,252"/>
+    <path class="key dash" d="M90,128 C44,128 44,252 90,252"/>
+  </g>
+  <g id="boundary-runs-twice-along-the-core"
+     data-targets="boundary core" data-type="double-cover">
+    <desc>Because of the flip, the top and bottom edges are one curve; following
+    it returns to the start only after passing along the core twice.</desc>
+  </g>
+
+  <text x="390" y="298" text-anchor="middle">the boundary is a single closed curve — and it is embedded</text>
+  <text x="82" y="195" text-anchor="end" class="lbl">γ</text>
+</svg>

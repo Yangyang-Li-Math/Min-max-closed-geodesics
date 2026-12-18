@@ -1,0 +1,132 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{enumerate}
+\usepackage{amsmath}
+% \usepackage{cite}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage{enumerate}
+\usepackage{galois}
+\usepackage[toc,page]{appendix}
+\usepackage{xcolor}
+\usepackage[colorlinks, linkcolor = blue, anchorcolor = blue, citecolor = blue]{hyperref}
+\usepackage{eso-pic}
+\usepackage{amssymb}
+\usepackage{soul}
+\usepackage{graphicx}
+\usepackage{mathtools}
+
+\title[Min-max Theory]{Min-max theory for geodesics and minimal surfaces}
+\author{Yangyang Li}
+\date{\today}
+\address{Department of Mathematics, University of Notre Dame, Notre Dame, IN 46556}
+\email{yangyangli@nd.edu}
+
+\def\F{\mathbf{F}}
+\def\Fl{\mathcal{F}}
+\def\L{\mathbf{L}}
+\def\M{\mathbf{M}}
+\def\R{\mathbb{R}}
+\def\Z{\mathcal{Z}}
+\def\I{\mathbf{I}}
+\def\V{\mathcal{V}}
+\def\IV{\mathcal{IV}}
+
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{problem}{Problem}
+\newtheorem{remark}{Remark}
+\newtheorem{lemma}{Lemma}
+\newtheorem{algorithm}{Algorithm}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{exercise}{Exercise}
+
+\numberwithin{equation}{section}
+\numberwithin{theorem}{section}
+\numberwithin{corollary}{section}
+\numberwithin{proposition}{section}
+\numberwithin{lemma}{section}
+\numberwithin{definition}{section}
+\numberwithin{example}{section}
+
+\newcommand{\set}[1]{\{#1\}}
+
+\begin{document}
+\bibliographystyle{alpha}
+
+\begin{abstract}
+    These notes\footnotemark are for a 5-day mini-course that I gave at Zhejiang University starting from June 1, 2026. In the course, we shall present the idea on the search of closed geodesics and minimal surfaces in closed Riemannian manifolds using the min-max method.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+\stepcounter{footnote}
+\footnotetext{Errors, typos or inaccuracies might occur in the notes. I will appreciate it if someone spotting them could let me know at yangyangli@nd.edu.}
+\newpage
+
+\section{Introduction}
+
+The search for closed geodesics and minimal surfaces has been a central topic in differential geometry. The story traces back to Henri Poincar\'e's conjecture \cite{poincare1905lignes} that every convex surface in $\mathbb{R}^3$ possesses at least three simple closed geodesics. 
+
+\begin{example}
+A sharp example for the existence of exactly three simple closed geodesics can be constructed by perturbing the standard round metric on $\mathbb{S}^2$. Morse \cite{morse1929closed} showed that for an ellipsoid with three distinct but sufficiently close axes, the three principal ellipses are the only simple closed geodesics of length bounded by an arbitrarily large number $L$ (where the required closeness to the round sphere depends on $L$). Later, B. White \cite{white_space_1991} constructed an example using a generic conformal change of the standard metric, yielding exactly three simple closed geodesics without any length restriction.
+\end{example}
+
+To find closed geodesics on topologically nontrivial spaces, George D. Birkhoff \cite{birkhoff_dynamical_1917} introduced the curve shortening process, which successfully produced at least one immersed closed geodesic on surfaces of spherical topology. This method was subsequently refined by L. Lusternik and L. Schnirelmann \cite{lusternik1930methodes}. They initiated a program using the topology of the space of unparameterized curves to prove the following theorem, known as the three geodesics theorem:
+\begin{theorem}[Lusternik--Schnirelmann \cite{lusternik1930methodes}]
+Every Riemannian metric on the two-sphere $\mathbb{S}^2$ admits at least three simple closed geodesics.
+\end{theorem}
+\begin{remark}
+There is a gap in Lyusternik and Schnirelmann's original proof in 1930, which they managed to fix later in their 1947 addendum \cite{lyusternik1947topological}. A rigorous and detailed exposition of this refined curve shortening process, explicitly designed to strictly preserve embeddedness without self-intersections, was later provided by W. Ballmann \cite{ballmann1978der} (see Section 3 for details).
+\end{remark}
+\begin{remark}
+It is worth noting that M. Grayson \cite{grayson1989shortening} later proved that the continuous curve shortening flow on surfaces also shrinks the length of the curve while strictly preserving embeddedness. Grayson's flow provides a smooth, PDE-based alternative to the discrete, polygonal deformation processes of Lyusternik--Schnirelmann and Ballmann, and under this flow, any embedded closed curve either shrinks to a point or converges to a closed geodesic.
+\end{remark}
+
+In higher dimensions, the counterparts of closed geodesics are minimal surfaces. The development of min-max theory for minimal surfaces was pioneered by F. Almgren \cite{almgren_homotopy_1962} and J. Pitts \cite{pitts_existence_1981} in the setting of geometric measure theory. Almgren--Pitts min-max theory has seen spectacular applications in recent years, notably Fernando C. Marques and Andr\'e Neves's resolution of the Willmore conjecture \cite{marques_min-max_2014}, and Antoine Song's proof of Yau's abundance conjecture on the existence of infinitely many minimal hypersurfaces \cite{song_existence_2018}, which built on the work of Y. Liokumovich, F. C. Marques, and A. Neves \cite{liokumovich_weyl_2018}. An alternative approach to the min-max construction of minimal surfaces is the Allen--Cahn min-max theory, developed by M. Guaraco, P. Gaspar \cite{gaspar_weyl_2018}, and O. Chodosh and C. Mantoulidis \cite{chodosh_minimal_2018}, connecting phase transitions to minimal surfaces. 
+
+In the 1980s, an alternative min-max theory for minimal two-spheres in three-manifolds was developed by L. Simon and F. Smith \cite{smith1982existence}. Regarding the genus of the resulting min-max minimal surfaces, J.H. Rubinstein and J. Pitts \cite{pitts1987applications} conjectured a genus bound, which was later proven by D. Ketover \cite{ketover2016genus}. 
+
+A long-standing conjecture of S.-T. Yau \cite{10.2307/j.ctt1bd6kkq.37} states the following:
+\begin{conjecture}[Yau \cite{10.2307/j.ctt1bd6kkq.37}]
+Every Riemannian metric on the three-sphere $\mathbb{S}^3$ admits at least four embedded minimal two-spheres.
+\end{conjecture}
+
+Similarly, B. White \cite{white_space_1991} proposed a conjecture for minimal tori:
+\begin{conjecture}[White \cite{white_space_1991}]
+Every Riemannian metric on the three-sphere $\mathbb{S}^3$ with positive Ricci curvature admits at least five embedded minimal tori.
+\end{conjecture}
+
+Recently, Yau's conjecture was completely resolved by Z. Wang and X. Zhou \cite{wang2023existence}. Their proof relies heavily on establishing a multiplicity one theorem in the Simon--Smith setting (building upon the resolution of the general multiplicity one conjecture by Zhou \cite{zhou_multiplicity_2019}). 
+\begin{theorem}[Wang--Zhou \cite{wang2023existence}]
+Yau's conjecture is true. That is, every Riemannian metric on $\mathbb{S}^3$ admits at least four embedded minimal two-spheres.
+\end{theorem}
+
+More recently, J. Chu and Y. Li \cite{chu2024five} resolved White's conjecture using min-max methods and degree theory.
+\begin{theorem}[Chu--Li \cite{chu2024five}]
+White's conjecture is true. That is, every Riemannian metric on $\mathbb{S}^3$ with positive Ricci curvature admits at least five embedded minimal tori.
+\end{theorem}
+
+These main results and the related min-max theory will be the focus of the present lecture notes.
+
+\input{Birkhoff}
+
+\input{LS}
+
+\section{Resolution of the three geodesics conjecture}
+\input{Resolution}
+\section{Meeks--Simon--Yau's minimal surfaces}
+\input{MSY}
+\section{Simon--Smith min-max theory for minimal surfaces a la Colding-De Lellis}
+\input{CD}
+\section{Ketover's genus control}
+
+\section{Wang--Zhou's multiplicity one theorem}
+
+\section{Existence of four minimal two-spheres in three-sphere}
+
+\section{Existence of five minimal tori in three-sphere}
+\bibliography{reference}
+\end{document}

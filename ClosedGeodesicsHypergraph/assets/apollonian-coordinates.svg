@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet"
+     font-family="Georgia, serif" font-size="17" font-style="italic">
+  <desc>The two Apollonian families with foci a and b. The arcs through both
+  foci are the level curves of v; the circles orthogonal to them are the level
+  curves of u; the straight segment from a to b is the level set v = 0.</desc>
+
+  <style>
+    /* Colours follow the reader's Obsidian theme and fall back to fixed values
+       so the figure still reads outside Obsidian. */
+    svg { color: var(--text-normal, #333); }
+    .u { fill: none; stroke: var(--color-blue,   #3e7cb4); stroke-width: 1.6; }
+    .v { fill: none; stroke: var(--color-cyan,   #14a5a0); stroke-width: 1.6; }
+    .axis { fill: none; stroke: var(--color-orange, #c46c3c); stroke-width: 3.4; stroke-linecap: round; }
+    .focus { fill: currentColor; }
+    text { fill: currentColor; }
+  </style>
+
+  <!-- the level curves of u: circles orthogonal to every arc through a and b.
+       They foliate the plane and no two of them meet, which is why a
+       deformation moving points along them preserves embeddedness. -->
+  <g id="family-u">
+    <circle class="u" cx="212.5" cy="200" r="112.5"/>
+    <circle class="u" cx="192.9" cy="200" r="142.9"/>
+    <circle class="u" cx="587.5" cy="200" r="112.5"/>
+    <circle class="u" cx="607.1" cy="200" r="142.9"/>
+    <line   class="u" x1="400" y1="20" x2="400" y2="380"/>
+  </g>
+
+  <!-- the level curves of v: circular arcs joining the two foci -->
+  <g id="family-v">
+    <path class="v" d="M250,200 A165,165 0 0,1 550,200"/>
+    <path class="v" d="M250,200 A165,165 0 0,0 550,200"/>
+    <path class="v" d="M250,200 A210,210 0 0,1 550,200"/>
+    <path class="v" d="M250,200 A210,210 0 0,0 550,200"/>
+    <path class="v" d="M250,200 A320,320 0 0,1 550,200"/>
+    <path class="v" d="M250,200 A320,320 0 0,0 550,200"/>
+  </g>
+
+  <!-- v = 0: the straight segment, and the thing the unrepaired construction
+       would insert. Clearing a tube around it is the whole of the repair. -->
+  <g id="segment-ab">
+    <line class="axis" x1="250" y1="200" x2="550" y2="200"/>
+  </g>
+
+  <g id="focus-a">
+    <circle class="focus" cx="250" cy="200" r="5.5"/>
+    <text x="243" y="228">a</text>
+  </g>
+  <g id="focus-b">
+    <circle class="focus" cx="550" cy="200" r="5.5"/>
+    <text x="546" y="228">b</text>
+  </g>
+
+  <!-- a relation is a first-class object: it has its own id, the objects it
+       relates, and a description for a reader. -->
+  <g id="orthogonality" data-targets="family-u family-v" data-type="orthogonal">
+    <desc>Every level curve of u meets every level curve of v at a right angle.</desc>
+  </g>
+
+  <g id="the-axis-is-a-level-set" data-targets="segment-ab family-v" data-type="degenerate-member">
+    <desc>The straight segment from a to b is the level set v = 0, the degenerate member of the family of arcs.</desc>
+  </g>
+
+  <text x="612" y="120" font-size="15" fill="var(--color-blue, #3e7cb4)" font-style="normal">u = const</text>
+  <text x="404" y="52"  font-size="15" fill="var(--color-cyan, #14a5a0)" font-style="normal">v = const</text>
+  <text x="330" y="192" font-size="15" fill="var(--color-orange, #c46c3c)" font-style="normal">v ≡ 0</text>
+</svg>

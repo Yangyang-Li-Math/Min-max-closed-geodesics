@@ -1,0 +1,162 @@
+\section{Lyusternik--Schnirelmann's embedded closed geodesics}
+
+As remarked in the introduction, while Birkhoff's curve shortening process successfully produces a closed geodesic, it does not guarantee that the resulting geodesic is simple (embedded) even when the initial sweepout consists of simple curves. The issue is that the curve shortening process $\Psi$ defined in the previous section involves replacing segments of the curve with minimizing geodesics, which can introduce self-intersections. 
+
+To overcome this, Lyusternik and Schnirelmann \cite{lyusternik1947topological} devised a modified curve shortening process that preserves the property of being free of self-intersections (embedded). A rigorous and detailed exposition of this refinement was later given by W. Ballmann \cite{ballmann1978der}, which we detail below.
+
+\subsection{Ballmann's embedded deformation in the plane}
+
+The main idea of Ballmann's refinement is to construct a local energy-decreasing deformation that strictly preserves embeddedness. This is first done in the Euclidean plane $\mathbb{R}^2 \cong \mathbb{C}$. 
+
+Given a piecewise continuously differentiable embedded closed curve $c$ in the plane, suppose we wish to replace a segment $c_1 = c|_{[t_1, t_2]}$ between $a = c(t_1)$ and $b = c(t_2)$ by a shorter curve. We consider the ellipse $E$ with foci $a$ and $b$ given by the equation
+\[
+|z - a| + |z - b| = L(c_1) \, ,
+\]
+where $L(c_1)$ is the Euclidean length. The segment $c_1$ is contained within the interior of $E$. For any point $z \notin c_1$, define the complex function
+\[
+f(z) = \ln\left( \frac{z-a}{z-b} \right) + \pi i = u(z) + iv(z) \, .
+\]
+The imaginary part $v$ is defined on $\mathbb{R}$. The level curves $v = \operatorname{const}$ are circular arcs connecting $a$ and $b$, while the curves $u = \operatorname{const}$ are circles orthogonal to them. These two orthogonal families of circles correspond to the classic Apollonian circles with foci $a$ and $b$. The straight Euclidean segment between $a$ and $b$ corresponds to $v \equiv 0 \pmod{2\pi}$.
+
+Birkhoff's process replaces a curve segment with the straight Euclidean segment. However, this can introduce self-intersections. To resolve this while preserving embeddedness, Ballmann defines a deformation that gently "puffs out" the straight line segment into an Apollonian arc, moving it away from $v \equiv 0 \pmod{2\pi}$. 
+
+For a carefully chosen maximal $\lambda_0 \in (0, \pi/4]$, Ballmann defines a smoothing function $g_\beta(x) = \beta \arctan(x/\beta)$ for $\beta > 0$ and $g_0(x) = 0$. For any $\lambda \in [0, \lambda_0]$, the monotonic transformation $\Phi_\lambda : \mathbb{R} \to \mathbb{R}$ on the $v$-coordinates is defined explicitly as:
+\[
+\Phi_\lambda(v) = \begin{cases}
+\lambda + g_\beta(v - \lambda) & \text{for } v \leq \lambda \\
+v & \text{for } \lambda \leq v \leq 2\pi - \lambda \\
+2\pi - \lambda + g_\beta(v - 2\pi + \lambda) & \text{for } v \geq 2\pi - \lambda
+\end{cases}
+\]
+where $\beta = \lambda/\pi$. This transformation leaves the region $[\lambda, 2\pi - \lambda]$ fixed, but compresses all other $v \in \mathbb{R}$ into the intervals $(\lambda/2, \lambda]$ and $[2\pi-\lambda, 2\pi-\lambda/2)$. A local deformation $D_{ab}^*$ is then defined in the $(u,v)$-coordinates by 
+\[
+D_{ab}^*(p) = (u, \Phi_\lambda(v)) \, .
+\]
+Since the deformation operates solely on the $v$-coordinates, points move along the non-intersecting $u$-trajectories. Thus, an initially embedded curve remains embedded. While replacing the original curve segment with the geodesic segment drastically decreases the energy, puffing it out with $\Phi_\lambda$ slightly increases it. However, this increase is explicitly bounded.
+
+\begin{lemma}
+The local deformation $D_{ab}^*$ increases the Euclidean energy of the curve by at most a factor of $(1 + 3\lambda^2)$. By choosing $\lambda$ sufficiently small, the total deformation (replacing with a segment and applying $D_{ab}^*$) still strictly decreases the energy.
+\end{lemma}
+\begin{proof}
+Let $c(t)$ be a curve in the plane, and let $p = c(t)$ have coordinates $(u, v)$ under the conformal map $f(z) = \ln \left( \frac{z-a}{z-b} \right) + \pi i = u + iv$. The Euclidean metric is $ds^2 = \frac{|z-a|^2|z-b|^2}{|a-b|^2} (du^2 + dv^2)$.
+Expressing $z$ in terms of $u, v$, we find that the conformal factor is
+\[
+\frac{|z-a|^2|z-b|^2}{|a-b|^2} = \frac{|a-b|^2 e^{2u}}{(1 + e^{2u} + 2e^u \cos v)^2} \, .
+\]
+When the transformation $\Phi_\lambda$ acts on a point $p$ to produce $q = D_{ab}^*(p)$, if $v$ is moved, $\Phi_\lambda(v)$ must land in $(\lambda/2, \lambda]$ or $[2\pi-\lambda, 2\pi-\lambda/2)$. Consequently, we are guaranteed that $\cos(\Phi_\lambda(v)) \geq \cos \lambda$. 
+Assuming without loss of generality that $|p-a| \leq |p-b|$ (so $e^u \leq 1$), we can bound the ratio of the conformal factors:
+\[
+\frac{|q-a|^2}{|p-a|^2} = \frac{1 + e^{2u} + 2e^u \cos v}{1 + e^{2u} + 2e^u \cos \Phi_\lambda(v)} \leq \frac{1 + e^{2u} + 2e^u}{1 + e^{2u} + 2e^u \cos \lambda} \leq \frac{1}{\cos^2(\lambda/2)} \leq \frac{1}{\cos^2 \lambda} \, .
+\]
+This implies $\frac{|q-a|}{|p-a|} \leq \frac{1}{\cos \lambda} \leq 1 + \lambda^2$.
+Simultaneously, we can compute the derivative of the transformation: since $g_\beta'(x) = \frac{1}{1 + (x/\beta)^2}$, we have $|\Phi_\lambda'(v)| \leq 1$ everywhere (achieving a maximum of $1$ at $v=\lambda$ and $v=2\pi-\lambda$). Thus, the coordinate speed $(u')^2 + (\Phi_\lambda'(v)v')^2 \leq (u')^2 + (v')^2$. Combining these effects, the Euclidean energy of the deformed curve $D_{ab}^*(c)$ satisfies
+\[
+E(D_{ab}^*(c)) \leq \left( \frac{1}{\cos \lambda} \right)^2 E(c) \leq (1 + \lambda^2)^2 E(c) \leq (1 + 3\lambda^2) E(c) \, .
+\]
+Because replacing the initial arc with the straight Euclidean segment yields a strict energy deficit $\alpha > 0$, we can choose $\lambda$ small enough such that the small multiplicative penalty $(1+3\lambda^2)$ is absorbed, guaranteeing a strict decrease in energy.
+\end{proof}
+
+\subsection{Transferring the deformation to the Riemannian manifold}
+
+To apply this Euclidean deformation to the two-dimensional Riemannian manifold $M$, one works in sufficiently small neighborhoods where the metric is closely approximated by the Euclidean metric. For a short segment of an embedded curve on $M$, one introduces Fermi coordinates along the geodesic connecting the endpoints $a$ and $b$.
+
+If the segment is short enough, the metric in Fermi coordinates satisfies 
+\begin{equation} \label{eq:fermi_metric_bound}
+\cos^2(\kappa y)(dx^2 + dy^2) \leq g(x, y) \leq \cosh^2(\kappa y)(dx^2 + dy^2) \, ,
+\end{equation}
+where $\kappa^2 = \max_{p \in M} |K(p)|$ is an upper bound on the absolute value of the Gaussian curvature of $M$. 
+
+Let $m$ be the maximal $y$-coordinate of the curve segment $c_1$ in the Fermi coordinates.
+
+\begin{lemma}[Ballmann, \cite{ballmann1978der}] \label{lem:ballmann_height}
+Let $a, b, c$ be a geodesic triangle on a surface with curvature bounded by $\kappa^2 > 0$, with $L(c) \leq \pi/3\kappa$ and $L(a) + L(b) \leq 2/\kappa$. Let $m$ be the height of the triangle from the vertex $C$ to the side $c$. Then
+\[
+L^2(m) \leq 2 \left( L^2(a*b) - L^2(c) \right) \, ,
+\]
+where $a*b$ denotes the curve composed from the segments $a$ and $b$.
+\end{lemma}
+\begin{proof}
+By Alexandrov's comparison theorem, it suffices to prove the inequality for a comparison triangle in the sphere $S^2_\kappa$ of constant curvature $\kappa^2$. Let $a, b, c$ be the side lengths of this comparison triangle, and let $m$ be the altitude to the side $c$. The altitude divides $c$ into two segments of lengths $c_1$ and $c_2$ such that $c_1 + c_2 = c$.
+By the spherical law of cosines for right triangles, we have $\cos(\kappa a) = \cos(\kappa m) \cos(\kappa c_1)$ and $\cos(\kappa b) = \cos(\kappa m) \cos(\kappa c_2)$. Thus,
+\[
+\cos(\kappa m) = \frac{\cos(\kappa a) + \cos(\kappa b)}{\cos(\kappa c_1) + \cos(\kappa c_2)} \, .
+\]
+Since $\cos(\kappa c_1) + \cos(\kappa c_2) = 2 \cos(\kappa c/2) \cos(\kappa(c_1-c_2)/2) \leq 2 \cos(\kappa c/2)$, we can lower bound $\cos(\kappa m)$:
+\[
+\cos(\kappa m) \geq \frac{\cos(\kappa a) + \cos(\kappa b)}{2 \cos(\kappa c/2)} = \frac{\cos\left(\kappa \frac{a+b}{2}\right) \cos\left(\kappa \frac{a-b}{2}\right)}{\cos(\kappa c/2)} \geq \frac{\cos\left(\kappa \frac{a+b}{2}\right)}{\cos(\kappa c/2)} \, ,
+\]
+where we used $\cos(\kappa(a-b)/2) \leq 1$. This provides an upper bound on $1 - \cos(\kappa m)$:
+\[
+1 - \cos(\kappa m) \leq \frac{\cos(\kappa c/2) - \cos\left(\kappa \frac{a+b}{2}\right)}{\cos(\kappa c/2)} \, .
+\]
+By the sum-to-product trigonometric identity, the numerator is
+\[
+\cos(\kappa c/2) - \cos\left(\kappa \frac{a+b}{2}\right) = 2 \sin\left(\kappa \frac{a+b+c}{4}\right) \sin\left(\kappa \frac{a+b-c}{4}\right) \, .
+\]
+Applying the elementary inequality $\sin(x) \leq x$ for $x \geq 0$, the numerator is bounded by
+\[
+2 \left( \kappa \frac{a+b+c}{4} \right) \left( \kappa \frac{a+b-c}{4} \right) = \frac{\kappa^2}{8} \left( (a+b)^2 - c^2 \right) \, .
+\]
+For the denominator, since $\kappa c \leq \pi/3$, we have $\cos(\kappa c/2) \geq \cos(\pi/6) = \frac{\sqrt{3}}{2}$. Therefore,
+\[
+1 - \cos(\kappa m) \leq \frac{\kappa^2}{4\sqrt{3}} \left( (a+b)^2 - c^2 \right) \, .
+\]
+On the other hand, since $\kappa m \leq \kappa(a+b) \leq 2$, the Taylor expansion gives $1 - \cos(\kappa m) \geq \frac{(\kappa m)^2}{2} \left( 1 - \frac{(\kappa m)^2}{12} \right) \geq \frac{(\kappa m)^2}{2} \left( 1 - \frac{4}{12} \right) = \frac{\kappa^2 m^2}{3}$.
+Combining the two inequalities yields
+\[
+\frac{\kappa^2 m^2}{3} \leq \frac{\kappa^2}{4\sqrt{3}} \left( (a+b)^2 - c^2 \right) \implies m^2 \leq \frac{3}{4\sqrt{3}} \left( (a+b)^2 - c^2 \right) = \frac{\sqrt{3}}{4} \left( (a+b)^2 - c^2 \right) \, .
+\]
+Since $\frac{\sqrt{3}}{4} < 2$, we easily obtain $m^2 \leq 2 \left( (a+b)^2 - c^2 \right)$, completing the proof.
+\end{proof}
+
+Because the metric is locally comparable to the Euclidean metric $(dx^2+dy^2)$, we can formally define the completed local deformation $\tilde{D}_{ab}(c)$ on the curve $c$ within the Fermi coordinate patch. If the segment $c_1$ between $a$ and $b$ is already a minimizing geodesic, we simply define $\tilde{D}_{ab}(c) = c$. Otherwise, the sequence of operations is crucial for preserving embeddedness. We first apply the Euclidean ``puffing out" map $D_{ab}^*$ to the entire curve $c$. This map pushes any part of the curve near $v=0$ outwards, effectively clearing an empty tubular neighborhood around the geodesic axis $v=0$. 
+We then apply $D_{ab}$, which replaces the specific segment between $a$ and $b$ (denoted $c_1$) with the minimizing straight geodesic $g_{ab}$ (which lies exactly at $v=0$). Since the rest of the curve was just pushed away from $v=0$, the new geodesic segment cannot intersect it. Thus, the completed deformation is defined as:
+\[
+\tilde{D}_{ab}(c) = \begin{cases}
+c & \text{if } c_1 \text{ is a geodesic} \\
+D_{ab}(D_{ab}^*(c)) & \text{otherwise}
+\end{cases} \, .
+\]
+If $c_1$ is not a geodesic, we have a strict energy deficit $\alpha = E(c_1) - E(g_{ab}) > 0$. Here, Lemma \ref{lem:ballmann_height} plays a critical role: by treating points on $c_1$ as vertices of geodesic triangles over the base $g_{ab}$, the lemma guarantees that the maximum height $m$ of the segment $c_1$ from the geodesic axis is tightly bounded by the length difference. Specifically, $m^2 \leq 2(L(c_1)^2 - L(g_{ab})^2)$. Assuming the segment $c_1$ is parameterized over the interval $[t_1, t_2]$, the Cauchy--Schwarz inequality bounds the squared length by the energy: $L(c_1)^2 \leq (t_2 - t_1) E(c_1)$, with equality holding for the constant-speed geodesic $g_{ab}$ parameterized over the same interval. Thus, $m^2 \leq 2(t_2 - t_1)(E(c_1) - E(g_{ab})) = 2 (t_2 - t_1) \alpha$. We can tightly bound the metric distortion factor by its Taylor expansion for small $m$; as specifically bounded in Ballmann's proof \cite[pp. 11--12]{ballmann1978der}:
+\[
+\frac{\cosh^2(\kappa m)}{\cos^2(\kappa m)} \leq 1 + 12 \kappa^2 m^2 \, .
+\]
+Let $E_e$ denote the energy with respect to the Euclidean metric in the Fermi coordinates. Following Ballmann \cite[p. 12]{ballmann1978der}, we choose $k$ large enough and $\lambda$ small enough depending on the maximum energy bound, and we obtain the explicit estimate:
+\begin{align*}
+E(\tilde{D}_{ab}(c)) &\leq \cosh^2(\kappa m) E_e(\tilde{D}_{ab}(c)) \\
+&\leq (1 + 3\lambda^2) \cosh^2(\kappa m) E_e(D_{ab}(c)) \\
+&\leq (1 + 3\lambda^2) \frac{\cosh^2(\kappa m)}{\cos^2(\kappa m)} E(D_{ab}(c)) \\
+&\leq (1 + 3\lambda^2)(1 + 12 \kappa^2 m^2) E(D_{ab}(c)) \\
+&\leq E(D_{ab}(c)) + \frac{\alpha}{2} \, .
+\end{align*}
+Since $E(D_{ab}(c)) = E(c) - \alpha$, this implies $E(\tilde{D}_{ab}(c)) \leq E(c) - \alpha/2$, strictly decreasing the energy.
+Consequently, the modified deformation decreases the energy of any non-geodesic curve strictly, while fully preserving its embeddedness. Applying this construction iteratively over small segments yields a global deformation $\tilde D$ on the space of embedded curves.
+
+To employ this deformation within the min-max framework, one must rigorously verify that $\tilde D$ can be applied to a sweepout (a continuous 1-parameter family of curves $t \mapsto \sigma(\cdot, t)$ sweeping out the sphere), resulting in a valid sweepout as well. The local deformation $\tilde D_{ab}$ depends on the endpoints $a$ and $b$, which can be selected to depend continuously on the curve itself (for instance, by picking points at equal energy partitions along the curve). Since both the Euclidean ``puffing out" map $D_{ab}^*$ and the geodesic replacement $D_{ab}$ vary continuously with the curve parameters, the composition $\tilde D$ acts continuously on the space of curves. Furthermore, for the degenerate point curves at the poles of the sweepout (where the curves collapse to points), the deformation acts trivially, leaving them fixed as points. Therefore, $\tilde D$ preserves the topological structure of the sweepout, continuously deforming a family of embedded curves into another continuous family of embedded curves with strictly reduced maximal energy.
+
+This leads to the following convergence theorem for the deformation process:
+\begin{theorem}[Ballmann, \cite{ballmann1978der}] \label{thm:ballmann_convergence}
+Let $(c_n)$ be a sequence of piecewise continuously differentiable embedded closed curves in $M$ such that $\lim_n E(\tilde D(c_n)) = \lim_n E(c_n) = l > 0$. Then $(c_n)$ possesses a convergent subsequence, and the limit is an embedded closed geodesic of energy $l$ (if $M$ is orientable), or either an embedded or a twice-traversed embedded closed geodesic (if $M$ is non-orientable).
+\end{theorem}
+\begin{proof}
+The existence of a convergent subsequence whose limit is a closed geodesic $\gamma$ follows from the compactness of the space of curves with bounded energy and the uniform strict energy reduction for non-geodesic curves. We must prove that if $M$ is orientable, the limit geodesic $\gamma$ is traversed with multiplicity $m = 1$.
+
+Suppose, for contradiction, that the limit is a multiple cover $\gamma^m$ with $m \geq 2$. Because the sequence of curves $c_n$ converges to $\gamma^m$ (in the $W^{1,2}$ topology, hence also uniformly in $C^0$), for sufficiently large $n$, the embedded curve $c_n$ must lie entirely within a small tubular neighborhood of $\gamma$. 
+
+Because $M$ is orientable, the normal bundle of the simple closed geodesic $\gamma$ is trivial. Consequently, a sufficiently small tubular neighborhood of $\gamma$ is diffeomorphic to a cylinder (annulus) $\mathbf{S}^1 \times (-\epsilon, \epsilon)$. By basic surface topology, any embedded closed curve in a cylinder can wrap around the core curve at most once; its degree (winding number) must be $0, 1,$ or $-1$. It is topologically impossible for an embedded curve $c_n$ to have a winding number $m \geq 2$ around the annulus. 
+
+This creates a contradiction: $c_n$ must be embedded, but to uniformly approximate $\gamma^m$, it must wrap $m$ times around the cylinder. Therefore, the sequence of embedded curves $(c_n)$ cannot converge to a multiple cover of a closed geodesic. The limit must be an embedded simple closed geodesic ($m=1$).
+
+(Note: If $M$ is non-orientable, the normal bundle of $\gamma$ may be a M\"obius band. The boundary of a tubular neighborhood of a M\"obius band is a connected embedded curve that traverses the core geodesic exactly twice. This provides a valid embedded approximation for $m=2$, which is why twice-traversed geodesics can occur as limits in the non-orientable case.)
+\end{proof}
+
+\subsection{Verification of Birkhoff's Curve Shortening Properties}
+
+By substituting Ballmann's deformation $\tilde{D}$ in place of the standard linear geodesic replacements in Step 1 and Step 3 of Birkhoff's curve shortening process (see Section 2.1.1), we obtain a modified embedded curve shortening map $\tilde{\Psi} : \Lambda \to \Lambda$. To apply the general min-max theory, one must verify that $\tilde{\Psi}$ still satisfies the four critical conditions of Definition 2.1:
+\begin{enumerate}
+    \item \textbf{Homotopy and Length Reduction:} The local deformation $\tilde{D}_{ab}$ operates entirely within a small, simply connected Fermi coordinate patch, guaranteeing that the deformed curve remains homotopic to the original. Furthermore, as established by the energy inequality $E(\tilde{D}_{ab}(c)) \leq E(c) - \alpha/2$, the energy (and consequently length) is strictly non-increasing, so $\operatorname{Length}(\tilde{\Psi}(c)) \leq \operatorname{Length}(c)$.
+    \item \textbf{Continuity:} As verified above, the segment endpoints can be selected to depend continuously on the curve $c$. Because both the Euclidean ``puffing out" map $D_{ab}^*$ and the minimizing geodesic replacement $D_{ab}$ vary continuously with the geometry of $c$, the modified map $\tilde{\Psi}(c)$ depends continuously on $c$.
+    \item \textbf{Distance Bound:} The distance $\operatorname{dist}^2(c, \tilde{\Psi}(c))$ in the $W^{1,2}$ metric is bounded by the distance moved during the geodesic replacement plus the distance moved by the puffing out. Because the deformation parameter $\lambda$ and height $m$ are chosen dynamically based on the energy deficit $\alpha = E(c_1) - E(g_{ab})$, the total pointwise displacement is dominated by the energy drop. Hence, there exists a continuous function $\phi$ bounding the displacement in terms of the fractional change in squared length.
+    \item \textbf{Uniform Strict Decrease off Geodesics:} If $c$ is bounded away from the set of closed geodesics $G$ by a distance $\epsilon > 0$, the curve must contain segments that deviate from minimizing geodesics by a uniform amount. This yields a uniform lower bound on the energy deficit $\alpha \geq \alpha_0(\epsilon) > 0$. Because $\tilde{D}$ guarantees $E(\tilde{D}_{ab}(c)) \leq E(c) - \alpha/2$, there exists a uniform $\delta > 0$ such that $\operatorname{Length}(\tilde{\Psi}(c)) \leq \operatorname{Length}(c) - \delta$.
+\end{enumerate}
+Therefore, Ballmann's modified curve shortening process $\tilde{\Psi}$ fulfills all the prerequisites of the classical Birkhoff process while simultaneously guaranteeing the preservation of embeddedness.

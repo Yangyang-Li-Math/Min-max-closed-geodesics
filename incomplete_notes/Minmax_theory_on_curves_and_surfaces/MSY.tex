@@ -1,0 +1,129 @@
+In their foundational 1982 paper \cite{meeks1982embedded}, W. Meeks III, L. Simon, and S. T. Yau established a general existence and regularity theorem for minimal surfaces that minimize area within a given isotopy class. These results laid the groundwork for modern min-max theories, including the Simon--Smith theory as expounded by Colding and De Lellis \cite{colding2003min}.
+
+In this section, we will break down the main theorem, explore the fundamental obstacle of topological degeneration, and present the brilliant $\gamma$-reduction argument used to overcome it.
+
+\subsection{Motivation: The Problem of ``Necks''}
+When we attempt to find minimal surfaces by minimizing area within an isotopy class, we consider a minimizing sequence of surfaces $\{\Sigma_k\}$. The central question is: \textit{does this sequence converge to a smooth minimal surface?}
+
+The primary technical obstacle is that the surfaces $\Sigma_k$ might develop long, thin tubes or ``necks'' of arbitrarily small area. Picture a dumbbell where the connecting bar becomes infinitely thin. As $k \to \infty$, this neck pinches off. 
+If these necks are allowed to persist, two major problems arise:
+\begin{enumerate}
+    \item \textbf{Loss of Topology:} The limit surface may have a strictly lower genus than the surfaces in the sequence. The topology drops uncontrollably.
+    \item \textbf{Obstruction to Regularity:} The presence of arbitrarily small necks means we cannot apply local replacement lemmas (like the Almgren--Simon replacement lemma) because the surfaces are not locally simple; they contain tiny compressing disks.
+\end{enumerate}
+
+To circumvent this, Meeks, Simon, and Yau introduced a surgical process to pinch off all small-area necks \textit{before} passing to the varifold limit.
+
+\subsection{The Main Theorem}
+With this motivation in mind, we state the main theorem.
+
+\begin{theorem}[Meeks--Simon--Yau \cite{meeks1982embedded}]
+Suppose $N$ is a compact three-dimensional Riemannian manifold, and $\{\Sigma_k\}$ is a minimizing sequence of embedded surfaces in a fixed isotopy class such that $\lim |\Sigma_k| > 0$. Then there exist positive integers $R, n_1, \dots, n_R$ and pairwise disjoint, smooth, compact, properly embedded minimal surfaces $\Sigma^{(1)}, \dots, \Sigma^{(R)}$ such that the varifolds converge as:
+\[
+\lim_{k \to \infty} \mathbf{v}(\Sigma_k) = \sum_{i=1}^R n_i \mathbf{v}(\Sigma^{(i)}).
+\]
+Furthermore, the topology of the limit is bounded by the original sequence. Specifically:
+\[
+\sum_{j \in \mathcal{U}} \frac{1}{2} n_j (g_j - 1) + \sum_{j \in \mathcal{O}} n_j g_j \leq \operatorname{genus}(\Sigma_k)
+\]
+for all sufficiently large $k$, where $g_j = \operatorname{genus}(\Sigma^{(j)})$, $\mathcal{U}$ is the set of indices for one-sided surfaces, and $\mathcal{O}$ is the set for two-sided surfaces. 
+
+Finally, if each $\Sigma_k$ is two-sided in $N$, then each limit surface $\Sigma^{(i)}$ is stable.
+\end{theorem}
+
+\begin{remark}
+When presenting this in a lecture, it is crucial to emphasize the genus inequality. The multiplicities $n_j$ appear because a minimizing sequence can ``fold'' over itself $n_j$ times as it approaches the minimal surface $\Sigma^{(j)}$. The inequality perfectly accounts for the topology of these multiple covers.
+\end{remark}
+
+\subsection{Proof Strategy and the $\gamma$-Reduction}
+The proof of this theorem is a masterpiece of geometric analysis. We break it down into several pedagogical steps.
+
+\subsubsection{Step 1: Surgical Intervention ($\gamma$-Reduction)}
+Instead of taking the limit of $\Sigma_k$ directly, we systematically cut the problematic necks. We define this surgery formally as follows:
+
+\begin{definition}
+Given $\Sigma_1, \Sigma_2 \in \mathcal{C}_1$, we write
+\[
+\Sigma_2 \ll_\gamma \Sigma_1
+\]
+and we say $\Sigma_2$ is a $\gamma$-reduction of $\Sigma_1$, if the following conditions are satisfied:
+\begin{enumerate}[(i)]
+    \item $\Sigma_1 \setminus \Sigma_2$ has closure $A$ diffeomorphic to the standard closed annulus $\{x \in \mathbb{R}^2 \mid \frac{1}{2} \leq |x| \leq 1\}$;
+    \item $\Sigma_2 \setminus \Sigma_1$ has closure consisting of two disjoint discs $D_1, D_2$ diffeomorphic to $D$;
+    \item $\partial A = \partial D_1 \cup \partial D_2$, $|A| + |D_1| + |D_2| < 2\gamma$;
+    \item There is a solid cylinder $Y$ homeomorphic to $B$ and bounded by $A \cup D_1 \cup D_2 = \partial Y$, $(Y \setminus \partial Y) \cap (\Sigma_1 \cup \Sigma_2) = \emptyset$;
+    \item In case $\Sigma_1 \setminus A$ is not connected, each component is either not simply connected or else has area $\geq \delta^2/2$; here $\Sigma_1$ denotes the component of $\Sigma_1$ containing $A$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}
+We say that $\Sigma$ is $\gamma$-irreducible if there is no $\tilde{\Sigma} \in \mathcal{C}^1$ with $\tilde{\Sigma} \ll_\gamma \Sigma$.
+\end{definition}
+
+It is also convenient to consider a slightly weaker relation than $\ll_\gamma$. 
+\begin{definition}
+For $\Sigma_1, \Sigma_2 \in \mathcal{C}^1$, we write
+\[
+\Sigma_2 <_\gamma \Sigma_1
+\]
+if there is a $\tilde{\Sigma}_1 \in \mathcal{C}^1$ with $|(\Sigma_1 \setminus \tilde{\Sigma}_1) \cup (\tilde{\Sigma}_1 \setminus \Sigma_1)| < \gamma$ and $\Sigma_2 \ll_\gamma \tilde{\Sigma}_1$.
+\end{definition}
+
+\begin{definition}
+We say that $\Sigma$ is \textbf{strongly $\gamma$-irreducible} if there is no $\tilde{\Sigma} \in \mathcal{C}^1$ with $\tilde{\Sigma} <_\gamma \Sigma$. Of course, strongly $\gamma$-irreducible implies $\gamma$-irreducible.
+\end{definition}
+
+Each reduction strictly simplifies the topology of the surface (either reducing the genus by 1 or splitting the surface into two components). Because the initial sequence $\{\Sigma_k\}$ has a bounded area and bounded genus, one can only perform a \textit{finite} bounded number of successive $\gamma$-reductions on any $\Sigma_k$.
+
+\subsubsection{Step 2: The Plateau Property (The Diagonal Argument)}
+This is the most crucial, and perhaps the most elegant, part of the theory. We must extract a strongly irreducible sequence that shares the \textit{same varifold limit}.
+
+For any $q$ and any $\gamma$ sufficiently small, let $k_q(\gamma)$ be the \textit{largest integer} such that there exists a maximal sequence of successive reductions under the weaker relation:
+\[
+\Sigma_q = \Sigma^{(1)} >_\gamma \Sigma^{(2)} >_\gamma \dots >_\gamma \Sigma^{(k_q(\gamma))}.
+\]
+Because the genus of $\Sigma_q$ is bounded, $k_q(\gamma)$ is bounded by some constant $c$ independent of $q$.
+
+We define the asymptotic maximum number of reductions for a given $\gamma$:
+\[
+l(\gamma) = \limsup_{q \to \infty} k_q(\gamma).
+\]
+Since $l(\gamma)$ is an integer-valued, non-decreasing function of $\gamma$, it must be locally constant. Specifically, there exists some $\gamma_0 > 0$ such that $l(\gamma) \equiv l(\gamma_0)$ for all $\gamma \in (0, \gamma_0]$. This ``plateau'' means that making the surgery threshold strictly smaller than $\gamma_0$ does not change the asymptotic number of surgeries we perform.
+
+We now construct a diagonal sequence. For each integer $n \geq \gamma_0^{-1}$, we find an index $q_n \geq n$ such that $k_{q_n}(1/n) = l(\gamma_0)$. We take the surface $\Sigma_{q_n}$ and perform the maximal number $k_{q_n}(1/n)$ of $(1/n)$-reductions to obtain a new surface $\tilde{\Sigma}_n$. 
+
+By maximality, $\tilde{\Sigma}_n$ is \textbf{strongly $\gamma_0$-irreducible} for all large $n$.
+
+\subsubsection{Step 3: Preservation of the Varifold Limit}
+Because $\tilde{\Sigma}_n$ is obtained from $\Sigma_{q_n}$ by performing exactly $l(\gamma_0)$ surgeries, and each surgery replaces a piece of the surface with disks of area at most $1/n$, the symmetric difference in area satisfies:
+\[
+\big| \tilde{\Sigma}_n \setminus \Sigma_{q_n} \big| + \big| \Sigma_{q_n} \setminus \tilde{\Sigma}_n \big| \leq \frac{C}{n}.
+\]
+As $n \to \infty$, this difference goes to zero. Therefore, the varifold limit is perfectly preserved:
+\[
+\lim_{n \to \infty} \mathbf{v}(\tilde{\Sigma}_n) = \lim_{n \to \infty} \mathbf{v}(\Sigma_{q_n}) = V.
+\]
+
+\subsubsection{Step 4: Local Replacement and Regularity}
+By passing to the sequence $\{\tilde{\Sigma}_n\}$, we obtain a minimizing sequence that shares the exact same varifold limit $V$ as the original sequence, but possesses the powerful geometric property of being strongly $\gamma_0$-irreducible. 
+
+Because $\tilde{\Sigma}_n$ is strongly $\gamma_0$-irreducible, we can tightly control its topology inside sufficiently small extrinsic balls $B_\rho(x) \subset N$. Specifically, if $\rho$ is small enough, the intersection $\tilde{\Sigma}_n \cap B_\rho(x)$ must consist entirely of embedded disks. Any non-disk topology in the ball would either have a large area (ruled out by monotonicity and the smallness of $\rho$) or contain a small compressing disk (ruled out by the strong $\gamma_0$-irreducibility).
+
+With the topology in small balls reduced to simple disks, MSY generalize two fundamental tools originally developed by Almgren and Simon for surfaces in $\mathbb{R}^3$ to the setting of compact 3-manifolds:
+
+\begin{lemma}[Generalized Almgren-Simon Replacement Lemma]
+Let $N$ be a compact Riemannian 3-manifold and let $U \subset N$ be a sufficiently small open ball with strictly convex boundary. Suppose $\{\Sigma_k\}$ is a globally area-minimizing sequence of embedded surfaces in $N$, and suppose that the intersection $\Sigma_k \cap U$ consists of embedded disks $D_{k,i}$. Then there exists a sequence of area-minimizing minimal disks $D_{k,i}^* \subset U$ such that:
+\begin{enumerate}
+    \item $\partial D_{k,i}^* = \partial D_{k,i}$ for all $k, i$, and
+    \item Asymptotically, the total area of the replaced disks $D_{k,i}^*$ matches that of the original disks $D_{k,i}$. Consequently, replacing $D_{k,i}$ with $D_{k,i}^*$ does not change the varifold limit $V$ inside $U$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[Generalized Filigree Lemma]
+Under the same hypotheses as above, a sequence of such area-minimizing disks $D_{k,i}^* \subset U$ cannot degenerate into 1-dimensional webs or ``tentacles'' reaching the boundary $\partial U$. Specifically, the area of the disks inside sufficiently thin tubular neighborhoods of curves is uniformly bounded above by a constant that goes to zero with the radius of the tube. This guarantees that the varifold limit of $D_{k,i}^*$ converges smoothly (with integer multiplicity) to a finite union of properly embedded, smooth minimal disks.
+\end{lemma}
+
+By covering the manifold $N$ with such small balls and applying the replacement and filigree lemmas locally, MSY deduce that the global varifold limit $V$ is locally supported on smooth minimal disks. Patching these local limits together proves that $V$ is a finite union of smooth, properly embedded minimal surfaces $\Sigma^{(i)}$ with integer multiplicities $n_i$.
+
+\subsubsection{Step 5: Genus Bounds and Stability}
+The strong $\gamma_0$-irreducibility ensures that $\tilde{\Sigma}_n$ eventually lies in a small tubular neighborhood of the limit surfaces $\Sigma^{(i)}$ without any extraneous hidden topology. This geometric collapse directly yields the genus inequality stated in the Main Theorem. If a limit surface $\Sigma^{(i)}$ has multiplicity $n_i > 1$ or is a limit of two-sided surfaces, it admits a two-sided covering that must minimize area locally, which forces the stability condition.

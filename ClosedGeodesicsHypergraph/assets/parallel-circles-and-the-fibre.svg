@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet"
+     font-family="Georgia, serif" font-size="16" font-style="italic">
+  <style>
+    /* Colours follow the reader's Obsidian theme and fall back to fixed values
+       so the figure still reads outside Obsidian — on GitHub, or once these are
+       exported. `currentColor` carries the text colour into every stroke that
+       has no colour of its own. */
+    svg { color: var(--text-normal, #333); }
+    .ink    { fill: none; stroke: currentColor; stroke-width: 1.4; }
+    .thin   { fill: none; stroke: currentColor; stroke-width: 1; opacity: .45; }
+    .good   { fill: none; stroke: var(--color-cyan,   #14a5a0); stroke-width: 2.6; }
+    .bad    { fill: none; stroke: var(--color-red,    #c4553c); stroke-width: 2.6; }
+    .key    { fill: none; stroke: var(--color-orange, #c46c3c); stroke-width: 3.2; stroke-linecap: round; }
+    .alt    { fill: none; stroke: var(--color-blue,   #3e7cb4); stroke-width: 2.4; }
+    .fillbad  { fill: var(--color-red,   #c4553c); }
+    .fillkey  { fill: var(--color-orange,#c46c3c); }
+    .wash   { fill: var(--color-orange, #c46c3c); opacity: .13; stroke: none; }
+    .dash   { stroke-dasharray: 6 5; }
+    text    { fill: currentColor; font-style: normal; font-size: 15px; }
+    .lbl    { font-style: italic; font-size: 17px; }
+    .mute   { opacity: .6; font-size: 13px; }
+  </style>
+  <desc>Left: the circles parallel to one great circle, a family that sweeps the
+  sphere out from a point to a point. Right: the same family seen as one fibre
+  of the disc bundle of round circles over the projective plane of great
+  circles.</desc>
+
+  <g id="sphere"><circle class="ink" cx="260" cy="240" r="160"/></g>
+  <g id="parallel-circles"><path class="thin" d="M197.3,103.5 A62.7,23.5 0 0,1 322.7,103.5"/><path class="alt" d="M197.3,103.5 A62.7,23.5 0 0,0 322.7,103.5"/><path class="thin" d="M149.0,133.2 A111.0,41.6 0 0,1 371.0,133.2"/><path class="alt" d="M149.0,133.2 A111.0,41.6 0 0,0 371.0,133.2"/><path class="thin" d="M114.8,177.7 A145.2,54.4 0 0,1 405.2,177.7"/><path class="alt" d="M114.8,177.7 A145.2,54.4 0 0,0 405.2,177.7"/><path class="thin" d="M114.8,302.3 A145.2,54.4 0 0,1 405.2,302.3"/><path class="alt" d="M114.8,302.3 A145.2,54.4 0 0,0 405.2,302.3"/><path class="thin" d="M149.0,346.8 A111.0,41.6 0 0,1 371.0,346.8"/><path class="alt" d="M149.0,346.8 A111.0,41.6 0 0,0 371.0,346.8"/><path class="thin" d="M197.3,376.5 A62.7,23.5 0 0,1 322.7,376.5"/><path class="alt" d="M197.3,376.5 A62.7,23.5 0 0,0 322.7,376.5"/></g>
+  <g id="great-circle"><path class="thin" d="M100.0,240.0 A160.0,59.9 0 0,1 420.0,240.0"/><path class="key" d="M100.0,240.0 A160.0,59.9 0 0,0 420.0,240.0"/>
+    <text x="432.0" y="245.0" class="mute">the great circle</text>
+  </g>
+  <g id="point-circles">
+    <circle class="fillbad" cx="260" cy="91.7" r="5.5"/>
+    <circle class="fillbad" cx="260" cy="388.3" r="5.5"/>
+  </g>
+  <text x="260" y="69.7" text-anchor="middle" class="mute">the family begins at a point …</text>
+  <text x="260" y="418.3" text-anchor="middle" class="mute">… and ends at one</text>
+
+  <g id="fibre">
+    <path class="key" d="M640,91.7 L640,388.3"/>
+    <circle class="fillbad" cx="640" cy="91.7" r="5.5"/>
+    <circle class="fillbad" cx="640" cy="388.3" r="5.5"/>
+    <circle class="fillkey" cx="640" cy="240" r="5.5"/>
+    <text x="656" y="96.7" class="mute">a point circle</text>
+    <text x="656" y="245" class="mute">the great circle</text>
+    <text x="656" y="393.3" class="mute">the other point circle</text>
+  </g>
+  <g id="projection">
+    <path class="thin dash" d="M640,404.3 L640,446.3"/>
+    <text x="628" y="430.3" text-anchor="end" class="lbl">π</text>
+  </g>
+  <g id="base-point">
+    <circle class="fillkey" cx="640" cy="458.3" r="5.5"/>
+    <text x="656" y="463.3" class="mute">one point of ℝP²</text>
+  </g>
+
+  <g id="the-family-is-a-fibre"
+     data-targets="parallel-circles fibre point-circles" data-type="identification">
+    <desc>The circles parallel to one great circle are exactly the fibre of the
+    projection over that great circle; the two ends of the fibre are the point
+    circles, which is why the homology counting these families is taken relative
+    to them.</desc>
+  </g>
+
+  <text x="260" y="530" text-anchor="middle">a sweepout of the sphere</text>
+  <text x="640" y="530" text-anchor="middle">one fibre of π</text>
+</svg>

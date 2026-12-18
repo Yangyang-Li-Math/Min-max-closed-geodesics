@@ -1,0 +1,332 @@
+\section{Birkhoff's Curve Shortening Process}
+
+Let $M$ be a Riemannian manifold isometrically embedded in $\R^N$ such that
+\begin{enumerate}
+    \item[(M1)] $\sup_M |A_M| \leq 1/16$.
+    \item[(M2)] $\operatorname{inj} M \geq 8\pi$ and $\mathrm{Riem}_M \leq 1/64$; thus, every geodesic ball of radius at most $4\pi$ is \textit{strictly geodesically convex}.
+    \item[(M3)] If $x, y \in M$ with $|x - y| \leq 1$, then $\operatorname{dist}_M(x, y) \leq 2|x - y|$.
+\end{enumerate}
+
+\begin{theorem}[Birkhoff \cite{birkhoff_dynamical_1917}] \label{thm:2.1}
+Assuming $M$ is a topological two-sphere $\mathbf{S}^2$, there exists at least one non-trivial closed geodesic on $M$.
+\end{theorem}
+
+
+It follows from the Cauchy-Schwarz inequality for the reparametrizations, that for a curve $\sigma : \mathbf{S}^1 \to M$ we have
+\begin{equation} \label{eq:energy_length}
+\operatorname{Length}^2(\sigma) \equiv \left(\int_{\mathbf{S}^1} |\sigma'|\right)^2 \leq 2 \pi \left(\int_{\mathbf{S}^1} |\sigma'|^2\right) \equiv 2\pi E(\sigma)\, ,
+\end{equation}
+with equality if and only if $|\sigma'| = \operatorname{Length}(\sigma)/(2\pi)$ almost everywhere.
+
+Let $W^{1,2}(\mathbf{S}^1, M)$ be the space of $W^{1,2}$ maps from $\mathbf{S}^1$ to $M$. Recall that the square of the $W^{1,2}$ norm of a map $f : \mathbf{S}^1 \to \mathbb{R}^N$ is 
+\[
+\int_{\mathbf{S}^1} (|f|^2 + |f'|^2)\, .
+\]
+
+\begin{lemma}[Morrey's Sobolev embedding]
+    \begin{align}\label{eq:holder}
+        |f(x) - f(y)|^2 \leq \left( \int_x^y |f'| \right)^2 \leq |x-y| \int_{\mathbf{S}^1} |f'|^2 \, . 
+    \end{align}
+\end{lemma}
+Thus, we see that $f$ is in $C^{\frac{1}{2}}$. Thus, if $f, g$ are $W^{1,2}$ close, then applying this to $(f-g)$ shows that they are $C^0$ close.
+
+\begin{lemma}[Wirtinger's inequality]
+    \[
+        \int_0^L f^2 \, dt \leq L^2 \int_0^L (f')^2 \, dt \, ,
+    \]
+    provided $f(0) = f(\pi L) = 0$. Note that equality is achieved in Wirtinger's inequality when $f(t) = a \sin(t/L)$ for a constant $a$.
+\end{lemma}
+
+\subsection{The space of curves and the curve shortening process}
+Fix a large positive integer $L$.
+
+\begin{itemize}
+    \item Let $\Lambda$ denote the space of piecewise linear maps from $\mathbf{S}^1$ to $M$ with exactly $L$ breaks (possibly with unnecessary breaks) such that the length of each geodesic segment is at most $2\pi$, parametrized by a (constant) multiple of arclength, and with Lipschitz bound $L$.
+    \item Let $G \subset \Lambda$ denote the set of immersed closed geodesics in $M$ of length at most $2\pi L$. 
+\end{itemize}
+Note that $\Lambda$ is finite dimensional with the dimension given in terms of $L$ and the dimension of $M$.
+
+We will use the distance and topology on $\Lambda$ given by the $W^{1,2}$ norm on the space of maps from $\mathbf{S}^1$ to $M$.
+
+\begin{definition}[Birkhoff's curve shortening process, ~\cite{birkhoff_dynamical_1917,colding2011course}]
+    The \textit{curve shortening} is a map $\Psi : \Lambda \to \Lambda$ so that:
+    \begin{enumerate}
+        \item $\Psi(\gamma)$ is homotopic to $\gamma$ and $\operatorname{Length}(\Psi(\gamma)) \leq \operatorname{Length}(\gamma)$.
+        \item $\Psi(\gamma)$ depends continuously on $\gamma$.
+        \item There is a continuous function $\phi : [0, \infty) \to [0, \infty)$ with $\phi(0) = 0$ so that 
+        \[
+        \operatorname{dist}^2(\gamma, \Psi(\gamma)) \leq \phi\left( \frac{\operatorname{Length}^2(\gamma) - \operatorname{Length}^2(\Psi(\gamma))}{\operatorname{Length}^2(\Psi(\gamma))} \right)\, .
+        \]
+        \item Given $\epsilon > 0$, there exists $\delta > 0$ so that if $\gamma \in \Lambda$ with $\operatorname{dist}(\gamma, G) \geq \epsilon$, then $\operatorname{Length}(\Psi(\gamma)) \leq \operatorname{Length}(\gamma) - \delta$.
+    \end{enumerate}
+\end{definition}
+
+\subsubsection{Defining the curve shortening $\Psi$}
+To define $\Psi$, we will fix a partition of $\mathbf{S}^1$ by choosing $2L$ consecutive evenly spaced points 
+\begin{equation} \label{eq:partition}
+x_0, x_1, x_2, \ldots, x_{2L} = x_0 \in \mathbf{S}^1 \, ,
+\end{equation}
+so that $|x_j - x_{j+1}| = \frac{\pi}{L}$. $\Psi(\gamma)$ is given in three steps:
+
+\noindent \textbf{Step 1:} Replace $\gamma$ on each \textit{even} interval, i.e., $[x_{2j}, x_{2j+2}]$, by the linear map with the same endpoints to get a piecewise linear curve $\gamma_e : \mathbf{S}^1 \to M$.
+
+\noindent \textbf{Step 2:} Reparametrize $\gamma_e$ to get a constant speed curve, denoted by $\tilde \gamma_e$. The points $x_j$ will be moved to $\tilde x_j$.
+
+\noindent \textbf{Step 3:} Replace $\tilde \gamma_e$ on each \textit{odd} interval by the linear map with the same endpoints to get the piecewise linear curve $\tilde \gamma_o : \mathbf{S}^1 \to M$.
+
+\noindent \textbf{Step 4:} Reparametrize $\tilde \gamma_o$ to get the desired constant speed curve $\Psi(\gamma) : \mathbf{S}^1 \to M$.
+
+It is easy to see that $\Psi$ maps $\Lambda$ to $\Lambda$ and has property (1).
+
+
+\subsubsection{Property (2): The continuity of $\Psi$}
+
+We prove a stronger continuity result for general $W^{1,2}$ maps from $\mathbf{S}^1$ to $M$.
+
+\begin{lemma} \label{lem:5.3}
+Let $\gamma : \mathbf{S}^1 \to M$ be a $W^{1,2}$ map with $E(\gamma) \leq L$. Then the map $\gamma \to \tilde{\gamma}_e$ is continuous from $W^{1,2}$ to $\Lambda$ equipped with the $W^{1,2}$ norm.
+\end{lemma}
+\begin{proof}
+It follows from (\ref{eq:holder}) and the energy bound that
+\begin{equation}
+\operatorname{dist}_M(\gamma(x_{2j}), \gamma(x_{2j+2})) \leq 2\pi
+\end{equation}
+for each $j$. The lemma will follow easily from two observations:
+\begin{enumerate}
+\item[(C1)] Since $W^{1,2}$ close curves are also $C^0$ close, it follows that the points $\gamma_e(x_{2j}) = \gamma(x_{2j})$ are continuous with respect to the $W^{1,2}$ norm.
+\item[(C2)] Define $\Gamma \subset M \times M$ by
+\[
+\Gamma = \{ (x, y) \in M \times M \mid \operatorname{dist}_M(x, y) \leq 4\pi \} \, ,
+\]
+and define a map
+\[
+H : \Gamma \to C^1([0, 1], M)
+\]
+by letting $H(x, y) : [0, 1] \to M$ be the linear map from $x$ to $y$. Then the map $H$ is continuous on $\Gamma$. Furthermore, the map $t \to H(x, y)(t)$ has uniformly bounded first and second derivatives
+\begin{align*}
+|\partial_t H(x, y)| \leq 4\pi \, , \quad |\partial_t^2 H(x, y)| \leq \pi^2 \, .
+\end{align*}
+\end{enumerate}
+
+To prove the lemma, suppose that $\gamma^1$ and $\gamma^2$ are nonconstant curves in $W^{1,2}$. For $i = 1, 2$ and $j = 1, \dots, L$, let $a_j^i$ be the distance in $M$ from $\gamma^i(x_{2j})$ to $\gamma^i(x_{2j+2})$. Let $S^i = \frac{1}{2\pi} \sum_{j=1}^L a_j^i$ be the speed of $\tilde{\gamma}_e^i$, so that $|(\tilde{\gamma}_e^i)'| = S^i$ except at the $L$ break points. By (C1), the $a_j^i$'s are continuous functions of $\gamma^i$ and, thus, so are $S^1$ and $S^2$. Moreover, (C1) and (C2) imply that $\gamma_e^1$ and $\gamma_e^2$ are $C^1$-close on each interval $[x_{2j}, x_{2j+2}]$. Thus, we have shown that $\gamma \to \gamma_e$ is continuous.
+
+To show that $\gamma_e \to \tilde{\gamma}_e$ is also continuous, we will show that the $\tilde{\gamma}_e^i$'s are close when the $\gamma_e^i$'s are. Since the point $x_0 = x_{2L}$ is fixed under the reparametrization, this will follow from applying Wirtinger's inequality to $(\tilde{\gamma}_e^1 - \tilde{\gamma}_e^2) - (\tilde{\gamma}_e^1 - \tilde{\gamma}_e^2)(x_0)$ once we show that $\int_{\mathbf{S}^1} |(\tilde{\gamma}_e^1 - \tilde{\gamma}_e^2)'|^2$ can be made small.
+
+The piecewise linear curve $\tilde{\gamma}_e^i$ is linear on the intervals
+\begin{equation} \label{eq:intervals}
+I_j^i = \left[ \frac{1}{S^i} \sum_{\ell < j} a_\ell^i, \, \frac{1}{S^i} \sum_{\ell \leq j} a_\ell^i \right] \, .
+\end{equation}
+Set $I_j = I_j^1 \cap I_j^2$. Observe first that since the intervals $I_j^i$ in (\ref{eq:intervals}) depend continuously on $\gamma_e^i$, the measure of the complement $\mathbf{S}^1 \setminus \left[ \cup_{j=1}^L I_j \right]$ can be made small, so that
+\begin{equation}
+\int_{\mathbf{S}^1 \setminus [ \cup I_j ]} |(\tilde{\gamma}_e^1 - \tilde{\gamma}_e^2)'|^2 \leq 4L^2 \operatorname{Length} \left( \mathbf{S}^1 \setminus [ \cup I_j ] \right)
+\end{equation}
+can also be made small. We will divide the $I_j$'s into two groups, depending on the size of $a_j^1$. Fix some $\epsilon > 0$ and suppose first that $a_j^1 < \epsilon$; by continuity, we can assume that $a_j^2 < 2\epsilon$. For such a $j$, we get
+\begin{align}
+\int_{I_j} |(\tilde{\gamma}_e^1 - \tilde{\gamma}_e^2)'|^2 &\leq 2 \int_{I_j^1} |(\tilde{\gamma}_e^1)'|^2 + 2 \int_{I_j^2} |(\tilde{\gamma}_e^2)'|^2 \nonumber \\
+&\leq 2L (a_j^1 + a_j^2) \leq 6\epsilon L \, .
+\end{align}
+Since there are at most $L$ breaks, summing over these intervals contributes at most $6\epsilon L^2$ to the energy of $(\tilde{\gamma}_e^1 - \tilde{\gamma}_e^2)$.
+
+The last case to consider is an $I_j$ with $a_j^1 \geq \epsilon$; by continuity, we can assume that $a_j^2 \geq \epsilon/2$. In this case, $\tilde{\gamma}_e^i$ can be written on $I_j$ as the composition $\gamma_e^i \circ P_j^i$ where $|(P_j^i)'| = 2\pi S^i / (L a_j^i)$. Furthermore, $P_j^1$ and $P_j^2$ both map $I_j$ into $[x_{2j}, x_{2j+2}]$ and
+\begin{equation}
+\int_{I_j} |(\tilde{\gamma}_e^1 - \tilde{\gamma}_e^2)'|^2 = \int_{I_j} |(\gamma_e^1 \circ P_j^1 - \gamma_e^2 \circ P_j^2)'|^2 \, .
+\end{equation}
+Finally, this can be made small since the speed $|(P_j^i)'|$ is continuous in $\gamma^i$ and the $\gamma_e^i$'s are $C^2$ bounded and $C^1$ close on $[x_{2j}, x_{2j+2}]$. Therefore, the integral over these intervals can also be made small since there are at most $L$ of them.
+\end{proof}
+
+
+\subsubsection{Property (3) for $\Psi$}
+
+In the following, we will repeatedly use the fact that  $\operatorname{Length}^2(\sigma) \leq 2\pi E(\sigma)$, and the equality holds when $\sigma = \Psi(\gamma)$. 
+
+\begin{lemma} \label{lem:5.1}
+There exists $C$ so that if $I$ is an interval of length at most $2\pi/L$, $\sigma_1 : I \to M$ is a Lipschitz curve with $|\sigma_1'| \leq L$, and $\sigma_2 : I \to M$ is the minimizing geodesic with the same endpoints, then 
+\begin{equation}
+\operatorname{dist}^2(\sigma_1, \sigma_2) \leq C(E(\sigma_1) - E(\sigma_2)) \, .
+\end{equation}
+\end{lemma}
+
+We will need a simple consequence of properties (M1) and (M3) from the setup of the ambient manifold:
+\begin{lemma} \label{lem:5.2}
+If $x, y \in M$, then $|(x-y)^\perp| \leq |x-y|^2$, where $(x-y)^\perp$ is the normal component to $M$ at $y$.
+\end{lemma}
+\begin{proof}
+If $|x-y| \geq 1$, then the claim is clear. Assume therefore that $|x-y| < 1$ and $\alpha : [0, \ell] \to M$ is a minimizing unit speed geodesic from $y$ to $x$ with $\ell \leq 2|x-y|$. Let $V$ be the unit normal vector 
+\[
+V = \frac{(x-y)^\perp}{|(x-y)^\perp|} \, ,
+\]
+so $\langle \alpha'(0), V \rangle = 0$, and observe that
+\begin{align*}
+|(x-y)^\perp| &= \int_0^\ell \langle \alpha'(s), V \rangle \, ds = \int_0^\ell \langle \alpha'(0) + \int_0^s \alpha''(t)\, dt, V \rangle \, ds \\
+&\leq \int_0^\ell \int_0^s |\alpha''(t)| \, dt \, ds \leq \int_0^\ell \int_0^s |A(\alpha(t))| \, dt \, ds \\
+&\leq \frac{1}{2}\ell^2 \sup_M |A| \leq |x-y|^2 \, . \qedhere
+\end{align*}
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:5.1}]
+Integrating by parts,
+\[
+    \kappa \equiv -2 \int_I \langle (\sigma_1 - \sigma_2), \sigma_2'' \rangle = \int_I |\sigma_1'|^2 - \int_I |\sigma_2'|^2 - \int_I |(\sigma_1 - \sigma_2)'|^2 \,.
+\]
+
+Since $\sigma_2$ is a geodesic on $M$, $\sigma_2''$ is normal to $M$ and $|\sigma_2''| \leq |\sigma_2'|^2 \sup_M |A| \leq \frac{|\sigma_2'|^2}{16}$. Thus, Lemma \ref{lem:5.2} gives
+\[
+|\langle (\sigma_1 - \sigma_2), \sigma_2'' \rangle| \leq |(\sigma_1 - \sigma_2)^\perp| \frac{|\sigma_2'|^2}{16} \leq |\sigma_1 - \sigma_2|^2 \frac{|\sigma_2'|^2}{16} \, .
+\]
+Integrating this, using that $|\sigma_2'|$ is constant with $|\sigma_2'| \operatorname{Length}(I) \leq 2\pi$, and applying Wirtinger's inequality gives
+\begin{align*}
+|\kappa| &\leq \frac{|\sigma_2'|^2}{8} \int_I |\sigma_1 - \sigma_2|^2 \leq \frac{|\sigma_2'|^2}{8} \left( \frac{\operatorname{Length}(I)}{\pi} \right)^2 \int_I |(\sigma_1 - \sigma_2)'|^2 \\
+&\leq \frac{1}{2} \int_I |(\sigma_1 - \sigma_2)'|^2 \, . \qedhere
+\end{align*}
+\end{proof}
+
+Applying Lemma \ref{lem:5.1} on each of the $L$ intervals in Step 1 gives
+\begin{align}
+\operatorname{dist}^2(\gamma, \gamma_e) &\leq C (E(\gamma) - E(\gamma_e)) \nonumber \\
+&\leq C (E(\gamma) - E(\Psi(\gamma))) \nonumber \\
+&\leq \frac{C}{2\pi} (\operatorname{Length}^2(\gamma) - \operatorname{Length}^2(\Psi(\gamma))) \nonumber\\
+&\leq 2\pi L^2 C \left(\frac{\operatorname{Length}^2(\gamma) - \operatorname{Length}^2(\Psi(\gamma))}{\operatorname{Length}^2(\Psi(\gamma))}\right)\, .
+\end{align}
+This gives the desired bound on $\operatorname{dist}(\gamma, \gamma_e)$ since $\operatorname{Length}(\Psi(\gamma)) \leq 2\pi L$.
+
+In bounding $\operatorname{dist}(\gamma_e, \tilde{\gamma}_e)$, we will use that $\gamma_e$ is just the composition $\tilde{\gamma}_e \circ P$, where $P : \mathbf{S}^1 \to \mathbf{S}^1$ is a monotone piecewise linear map. Using that $|\tilde{\gamma}_e'| = \operatorname{Length}(\tilde{\gamma}_e)/(2\pi)$ (away from the breaks) and that the integral of $P'$ is $2\pi$, an easy calculation gives
+\begin{align}
+\int_{\mathbf{S}^1} (P' - 1)^2 &= \int_{\mathbf{S}^1} (P')^2 - 2\pi = \int_{\mathbf{S}^1} \left( \frac{|\gamma_e'|}{|\tilde{\gamma}_e' \circ P|} \right)^2 - 2\pi \nonumber \\
+&= \frac{4\pi^2}{\operatorname{Length}^2(\tilde{\gamma}_e)} \int_{\mathbf{S}^1} |\gamma_e'|^2 - 2\pi = 2\pi \frac{E(\gamma_e) - E(\tilde{\gamma}_e)}{E(\tilde{\gamma}_e)} \nonumber \\
+&\leq 2\pi \frac{E(\gamma) - E(\Psi(\gamma))}{E(\Psi(\gamma))} \leq 2\pi \frac{\operatorname{Length}^2(\gamma) - \operatorname{Length}^2(\Psi(\gamma))}{\operatorname{Length}^2(\Psi(\gamma))} \, . \label{eq:P_prime}
+\end{align}
+Since $\gamma_e$ and $\tilde{\gamma}_e$ agree at $x_0 = x_{2L}$, the Wirtinger inequality bounds $\operatorname{dist}^2(\gamma_e, \tilde{\gamma}_e)$ in terms of
+\begin{equation} \label{eq:dist_gamma_e}
+\frac{1}{2} \int_{\mathbf{S}^1} |(\tilde{\gamma}_e \circ P)' - \tilde{\gamma}_e'|^2 \leq \int_{\mathbf{S}^1} |(\tilde{\gamma}_e' \circ P)P' - \tilde{\gamma}_e' \circ P|^2 + |\tilde{\gamma}_e' \circ P - \tilde{\gamma}_e'|^2 \, .
+\end{equation}
+We will bound both terms on the right-hand side of (\ref{eq:dist_gamma_e}) in terms of $\int |P' - 1|^2$ and then appeal to (\ref{eq:P_prime}). To bound the first term, use that $|\tilde{\gamma}_e'|$ is (a constant) $\leq L$ to get
+\begin{equation}
+\int_{\mathbf{S}^1} |(\tilde{\gamma}_e' \circ P)P' - \tilde{\gamma}_e' \circ P|^2 \leq L^2 \int_{\mathbf{S}^1} |P' - 1|^2 \, .
+\end{equation}
+To bound the second integral, we will use that when $x$ and $y$ are points in $\mathbf{S}^1$ that are not separated by a break point, then $\tilde{\gamma}_e$ is a geodesic from $x$ to $y$ and, thus, $\tilde{\gamma}_e''$ is normal to $M$ and
+\[
+|\tilde{\gamma}_e''| \leq |\tilde{\gamma}_e'|^2 \sup_M |A| \leq \frac{L^2}{16} \, .
+\]
+Therefore, integrating $\tilde{\gamma}_e''$ from $x$ to $y$ gives
+\begin{equation}
+|\tilde{\gamma}_e'(x) - \tilde{\gamma}_e'(y)| \leq |x - y| \sup |\tilde{\gamma}_e''| \leq \frac{L^2}{16} |x - y| \, .
+\end{equation}
+Divide $\mathbf{S}^1$ into two sets, $S_1$ and $S_2$, where $S_1$ is the set of points within distance $(\pi \int |P'-1|^2)^{1/2}$ of a break point for $\tilde{\gamma}_e$. Since $P(x_0) = x_0$, arguing as in (\ref{eq:holder}) gives
+\[
+|P(x) - x| \leq \left( \pi \int_{\mathbf{S}^1} |P' - 1|^2 \right)^{1/2} \, .
+\]
+Thus, if $x \in S_2$, then $\tilde{\gamma}_e$ is smooth between $x$ and $P(x)$. Consequently,
+\begin{equation}
+\int_{S_2} |\tilde{\gamma}_e' \circ P - \tilde{\gamma}_e'|^2 \leq \frac{L^4}{256} \int_{S_2} |P(s) - s|^2 \leq \frac{L^4}{64} \int_{\mathbf{S}^1} |P' - 1|^2 \, ,
+\end{equation}
+where the last inequality used the Wirtinger inequality. On the other hand,
+\begin{equation}
+\int_{S_1} |\tilde{\gamma}_e' \circ P - \tilde{\gamma}_e'|^2 \leq 4L^2 \operatorname{Length}(S_1) \leq 8L^3 \left( \pi \int_{\mathbf{S}^1} |P' - 1|^2 \right)^{1/2} \,.
+\end{equation}
+
+The estimates for Step 3 and Step 4 are similar, and this completes the proof of property (3).
+
+\subsubsection{Property (4)}
+Let $\gamma_j \in \Lambda$ be a sequence with
+\begin{align}
+E(\Psi(\gamma_j)) \geq E(\gamma_j) - 1/j \,.
+\end{align}
+Observe next that the space $\Lambda$ is compact, and a subsequence of the $\gamma_j$'s must converge to some $\gamma \in \Lambda$. By property (2) and (3) of $\Psi$, 
+\[
+    \Psi(\gamma) = \gamma\,.
+\] 
+However, this implies that $\gamma \in G$ since the only fixed points of $\Psi$ are immersed closed geodesics. This last fact follows immediately from Lemma \ref{lem:5.1} and (\ref{eq:P_prime}). This completes the proof of property (4).
+
+\subsection{Existence of Closed Geodesics and the Width}
+
+We now assume that $M$ is a Riemannian two-sphere. Let $\Omega$ be the set of continuous maps
+\[
+\sigma : \mathbf{S}^1 \times [0, 1] \to M
+\]
+so that:
+\begin{itemize}
+\item For each $t$ the map $\sigma(\cdot, t)$ is in $W^{1,2}$.
+\item The map $t \to \sigma(\cdot, t)$ is continuous from $[0, 1]$ to $W^{1,2}$.
+\item $\sigma$ maps $\mathbf{S}^1 \times \{0\}$ and $\mathbf{S}^1 \times \{1\}$ to points.
+\end{itemize}
+
+Given a map $\hat{\sigma} \in \Omega$, the homotopy class $\Omega_{\hat{\sigma}}$ is defined to be the set of maps $\sigma \in \Omega$ that are homotopic to $\hat{\sigma}$ through maps in $\Omega$. The width $W = W(\hat{\sigma})$ associated to the homotopy class $\Omega_{\hat{\sigma}}$ is defined by taking the inf of max of the energy of each slice. That is, set
+\begin{equation} \label{eq:width}
+W = \inf_{\sigma \in \Omega_{\hat{\sigma}}} \max_{t \in [0, 1]} E(\sigma(\cdot, t)) \, ,
+\end{equation}
+where the energy is given by $E(\sigma(\cdot, t)) = \int_{\mathbf{S}^1} |\partial_x \sigma(x, t)|^2 \, dx$.
+
+For $M$ diffeomorphic to $\mathbf{S}^2$, we consider the homotopy class where the induced map from $\mathbf{S}^2$ to $M$ has degree one. In this case, the width is positive, since at least one curve in the homotopy class separate the sphere into two disks of the same size, and the lower bound follows from the Cheeger isoperimetric constant.
+
+\subsubsection{The curve shortening and sweepouts}
+The next result shows that $\Psi$ preserves the homotopy class of a sweepout.
+\begin{lemma} \label{lem:5.5}
+Let $\gamma \in \Omega$ satisfy $\max_t E(\gamma(\cdot, t)) \leq L$. If $\gamma_e$ and $\tilde{\gamma}_e$ are given by applying steps Step 1 and Step 2 to each $\gamma(\cdot, t)$, then $\gamma$, $\gamma_e$ and $\tilde{\gamma}_e$ are all homotopic in $\Omega$.
+\end{lemma}
+\begin{proof}
+Given $x, y \in M$ with $\operatorname{dist}_M(x, y) \leq 4\pi$, let $H(x, y) : [0, 1] \to M$ be the linear map from $x$ to $y$. It follows that
+\[
+F(x, t, s) = H(\gamma(x, t), \gamma_e(x, t))(s)
+\]
+is an explicit homotopy with $F(\cdot, \cdot, 0) = \gamma$ and $F(\cdot, \cdot, 1) = \gamma_e$. 
+
+For each $t$ with $\operatorname{Length}(\gamma_e(\cdot, t)) > 0$, $\gamma_e$ is given by $\gamma_e(\cdot, t) = \tilde{\gamma}_e(\cdot, t) \circ P_t$ where $P_t$ is a monotone reparametrization of $\mathbf{S}^1$ that fixes $x_0 = x_{2L}$. Moreover, $P_t$ is continuous by earlier bounds and $P_t$ depends continuously on $t$ by Lemma \ref{lem:5.3}. Since $x \to (1-s)P_t(x) + sx$ gives a homotopy from $P_t$ to the identity map on $\mathbf{S}^1$, we conclude that
+\[
+G(x, t, s) = \tilde{\gamma}_e((1-s)P_t(x) + sx, t)
+\]
+is an explicit homotopy with $G(\cdot, \cdot, 0) = \gamma_e$ and $G(\cdot, \cdot, 1) = \tilde{\gamma}_e$. Note that $P_t$ is not defined when $\operatorname{Length}(\gamma_e(\cdot, t)) = 0$, but the homotopy $G$ is.
+\end{proof}
+
+\subsubsection{Defining the sweepouts}
+Choose a sequence of maps $\hat{\sigma}^j \in \Omega_{\hat{\sigma}}$ with
+\begin{equation} \label{eq:sigma_j}
+\max_{t \in [0, 1]} E(\hat{\sigma}^j(\cdot, t)) < W + \frac{1}{j} \, .
+\end{equation}
+Observe that (\ref{eq:sigma_j}) and the Cauchy-Schwarz inequality imply a uniform bound for the length and uniform $C^{1/2}$ continuity for the slices, that are both independent of $t$ and $j$. We replace the $\hat{\sigma}^j$'s by sweepouts $\sigma^j$ that, in addition to satisfying (\ref{eq:sigma_j}), also satisfy that the slices $\sigma^j(\cdot, t)$ are in $\Lambda$. We will do this by using local linear replacement similar to step 1 of the construction of $\Psi$. Reparametrize to have constant speed to get $\sigma^j(\cdot, t)$. It is easy to see that each $\sigma^j(\cdot, t)$ satisfies (\ref{eq:sigma_j}). 
+
+It remains to check that $\sigma^j$ is continuous in the transversal direction, i.e., with respect to $t$, and homotopic to $\hat{\sigma}$ in $\Omega$. However, this follows immediately from Lemmas \ref{lem:5.3} and \ref{lem:5.5}.
+
+Finally, applying the replacement map $\Psi$ to each $\sigma^j(\cdot, t)$ gives a new sequence of sweepouts $\gamma^j = \Psi(\sigma^j)$.
+
+\subsubsection{Almost maximal implies almost critical}
+As an application, we show that this sequence $\gamma^j$ of sweepouts is tight.
+
+\begin{theorem}[~\cite{colding2011course}] \label{thm:5.6}
+Given $W \geq 0$ and $\epsilon > 0$, there exists $\delta > 0$ so that if $j > 1/\delta$ and for some $t_0$,
+\begin{equation}
+2\pi E(\gamma^j(\cdot, t_0)) = \operatorname{Length}^2(\gamma^j(\cdot, t_0)) > 2\pi (W - \delta) \, ,
+\end{equation}
+then for this $j$ we have $\operatorname{dist}(\gamma^j(\cdot, t_0), G) < \epsilon$.
+\end{theorem}
+
+The key to producing the desired sequence of sweepouts relies on properties (3) and (4) of $\Psi$:
+\begin{lemma} \label{lem:5.7}
+Given $W \geq 0$ and $\epsilon > 0$, there exists $\delta > 0$ so that if $\gamma \in \Lambda$ and
+\[
+2\pi(W - \delta) < \operatorname{Length}^2(\Psi(\gamma)) \leq \operatorname{Length}^2(\gamma) < 2\pi(W + \delta) \, ,
+\]
+then $\operatorname{dist}(\Psi(\gamma), G) < \epsilon$.
+\end{lemma}
+\begin{proof}
+If $W \leq \epsilon^2/6$, the Wirtinger inequality gives the lemma with $\delta = \epsilon^2/6$.
+
+Assume next that $W > \epsilon^2/6$. The triangle inequality gives
+\[
+\operatorname{dist}(\Psi(\gamma), G) \leq \operatorname{dist}(\Psi(\gamma), \gamma) + \operatorname{dist}(\gamma, G) \, .
+\]
+Since $\Psi$ does not decrease the length of $\gamma$ by much, property (4) of $\Psi$ allows us to bound $\operatorname{dist}(\gamma, G)$ by $\epsilon/2$ as long as $\delta$ is sufficiently small. Similarly, property (3) of $\Psi$ allows us to bound $\operatorname{dist}(\Psi(\gamma), \gamma)$ by $\epsilon/2$ as long as $\delta$ is sufficiently small.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:5.6}]
+Let $\delta$ be given by Lemma \ref{lem:5.7}. By (\ref{eq:sigma_j}) and using that $j > 1/\delta$, we get
+\[
+2\pi(W - \delta) < \operatorname{Length}^2(\gamma^j(\cdot, t_0)) \leq \operatorname{Length}^2(\sigma^j(\cdot, t_0)) < 2\pi(W + \delta) \, .
+\]
+Thus, since $\gamma^j(\cdot, t_0) = \Psi(\sigma^j(\cdot, t_0))$, Lemma \ref{lem:5.7} gives $\operatorname{dist}(\gamma^j(\cdot, t_0), G) < \epsilon$, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:2.1}]
+    As an immediate consequence, since $M$ is a topological $\mathbf{S}^2$, this implies $W > 0$ for the degree one sweepout. Taking $j \to \infty$ produces curves that approach $G$. Thus $G$ is non-empty, which proves the existence of an immersed closed geodesic on any Riemannian two-sphere $M$.
+\end{proof}
+
+

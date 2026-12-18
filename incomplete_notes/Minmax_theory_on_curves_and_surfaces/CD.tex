@@ -1,0 +1,85 @@
+In this section, we present the min-max theory for minimal surfaces as formalized by Colding and De Lellis \cite{colding2003min}, building on the foundational work of Simon and Smith. Their framework simplifies and makes rigorous the construction of embedded minimal surfaces using sweep-outs in closed 3-manifolds.
+
+\subsection{Sweep-outs and Saturated Families}
+Let $M$ be a closed 3-dimensional Riemannian manifold. We define families of surfaces that are allowed to degenerate at finitely many points.
+
+\begin{definition}
+A family $\{\Sigma_t\}_{t\in[0,1]}$ of subsets of $M$ is a \textbf{generalized family of surfaces} if there are finite sets $T \subset [0,1]$ and $P \subset M$ such that:
+\begin{enumerate}
+    \item $\mathcal{H}^2(\Sigma_t)$ is a continuous function of $t$,
+    \item $\Sigma_t \to \Sigma_{t_0}$ in the Hausdorff topology as $t \to t_0$,
+    \item $\Sigma_t$ is a smooth surface for every $t \notin T$,
+    \item For $t \in T$, $\Sigma_t$ is a surface in $M \setminus P$.
+\end{enumerate}
+\end{definition}
+
+Let $\mathrm{Diff}_0(M)$ denote the identity component of the diffeomorphism group of $M$. We can act on a generalized family $\{\Sigma_t\}$ by a smooth isotopy $\psi \in \mathcal{C}^\infty([0,1] \times M, M)$ where $\psi(t, \cdot) \in \mathrm{Diff}_0(M)$ for each $t$, defining a new family $\Sigma_t' = \psi(t, \Sigma_t)$.
+
+\begin{definition}
+A set $\Lambda$ of generalized families is \textbf{saturated} if it is closed under the action of such smooth isotopies. Furthermore, we require there exists $N = N(\Lambda) < \infty$ such that the singular set $P$ for any family in $\Lambda$ has at most $N$ points.
+\end{definition}
+
+Given a saturated family $\Lambda$, we define the width (or min-max value) as
+\[
+m_0(\Lambda) = \inf_{\{\Sigma_t\} \in \Lambda} \max_{t \in [0,1]} \mathcal{H}^2(\Sigma_t).
+\]
+A sequence of families $\{\Sigma^n_t\} \subset \Lambda$ is a \textbf{minimizing sequence} if $\max_t \mathcal{H}^2(\Sigma^n_t) \to m_0(\Lambda)$. A sequence of slices $\Sigma^n_{t_n}$ from a minimizing sequence is a \textbf{min-max sequence} if $\mathcal{H}^2(\Sigma^n_{t_n}) \to m_0(\Lambda)$.
+
+\subsection{The Pull-Tight Lemma}
+A crucial step in the min-max construction is ensuring that min-max sequences converge to stationary varifolds (minimal surfaces). Colding and De Lellis provide a powerful ``pull-tight'' procedure. Due to a technical error in the original paper, the procedure was corrected in an erratum. The corrected Pull-Tight Lemma constructs a carefully chosen minimizing sequence.
+
+\begin{lemma}[Corrected Pull-Tight Lemma]
+Assume $\Lambda$ is a saturated family with $m_0(\Lambda) > 0$. Then there exists a minimizing sequence $\{\Sigma^n_t\} \subset \Lambda$ such that, if $\{\Sigma^n_{t_n}\}$ is any min-max sequence, the varifold distance between $\Sigma^n_{t_n}$ and the space of stationary varifolds $\mathcal{V}_\infty$ goes to zero:
+\[
+\lim_{n \to \infty} \mathbf{d}(\Sigma^n_{t_n}, \mathcal{V}_\infty) = 0.
+\]
+\end{lemma}
+The proof relies on constructing a continuous map from the space of varifolds to the space of vector fields, which is then used to generate a 1-parameter family of diffeomorphisms that flow the non-stationary slices strictly down in area, thereby ``pulling tight'' the sequence around the stationary varifolds.
+
+\subsection{The Simon-Smith Theorem and Genus Bounds}
+With the pull-tight lemma providing stationary varifolds, the remaining geometric challenge is to prove that these varifold limits are smooth, embedded minimal surfaces. This utilizes the local replacement and filigree lemmas (analogous to the ones discussed in Section 5).
+
+\begin{theorem}[Simon-Smith Min-Max Theorem]
+Let $M$ be a closed Riemannian 3-manifold. For any saturated set of generalized families of surfaces $\Lambda$, there is a min-max sequence obtained from $\Lambda$ that converges in the sense of varifolds to a smooth, embedded minimal surface $\Sigma_\infty$ with area $m_0(\Lambda)$ (possibly with integer multiplicity).
+\end{theorem}
+
+\begin{proof}
+The proof by Colding and De Lellis breaks this profound theorem into three main conceptual steps:
+\begin{enumerate}
+    \item \textbf{Pull-Tight (Convergence to Stationary Varifolds):} First, one applies the Corrected Pull-Tight Lemma (Proposition 2.1 in the erratum) to the saturated family $\Lambda$. This provides a minimizing sequence $\{\Sigma^n_t\} \subset \Lambda$ heavily tightened around the critical points of the area functional. Specifically, any min-max sequence of slices $\{\Sigma^n_{t_n}\}$ extracted from this family must converge in the varifold sense to a \textit{stationary} varifold $V_\infty \in \mathcal{V}_\infty$.
+    
+    \item \textbf{Almost Minimizing Property:} Second, one proves a combinatorial/variational property known as being ``almost minimizing'' in small annuli. 
+    \begin{definition}
+    Given $\epsilon > 0$, an open set $U \subset M$, and a surface $\Sigma$, we say that $\Sigma$ is \textbf{$\epsilon$-almost minimizing} ($\epsilon$-a.m.) in $U$ if there does not exist any smooth isotopy $\psi$ supported in $U$ such that:
+    \begin{align*}
+        \mathcal{H}^2(\psi(t, \Sigma)) &\leq \mathcal{H}^2(\Sigma) + \frac{\epsilon}{8} \quad \text{for all } t \in [0,1], \\
+        \mathcal{H}^2(\psi(1, \Sigma)) &\leq \mathcal{H}^2(\Sigma) - \epsilon.
+    \end{align*}
+    A sequence of surfaces $\{\Sigma_n\}$ is said to be almost minimizing (a.m.) in $U$ if each $\Sigma_n$ is $\epsilon_n$-a.m. in $U$ for some sequence $\epsilon_n \to 0$.
+    \end{definition}
+    Colding and De Lellis show (using combinatorial arguments a la Pitts) that there exists a min-max sequence $\{\Sigma_j\}$ that is almost minimizing in every sufficiently small annulus in $M$. If the min-max sequence generated by the pull-tight lemma were not almost minimizing, one could construct an explicit isotopy that decreases the maximal area of the family, strictly dropping the min-max value $m_0(\Lambda)$ and yielding a contradiction.
+    
+    \item \textbf{Regularity via Replacement:} Finally, knowing that the varifold limit $V_\infty$ arises from an almost minimizing sequence allows one to use the regularity tools developed by Almgren and Simon (and generalized by Meeks-Simon-Yau). This boils down to constructing ``replacements'' for the varifold $V_\infty$.
+    \begin{lemma}[Replacement Lemma]
+    Let $V$ be the stationary varifold limit of a min-max sequence that is almost minimizing in an annulus $An \subset M$. Then there exists a stationary varifold $V'$, called a \textbf{replacement} for $V$ in $An$, such that:
+    \begin{enumerate}
+        \item $V'$ has the same total mass as $V$,
+        \item $V' = V$ outside the annulus $An$ (i.e. on $M \setminus An$),
+        \item $V'$ is a smooth, stable minimal surface inside $An$.
+    \end{enumerate}
+    \end{lemma}
+    Because the sequence is almost minimizing, replacing local patches with area-minimizing disks does not increase the global area limits. The generalized Replacement and Filigree Lemmas guarantee that these local replacement disks converge smoothly to properly embedded minimal surfaces without degenerating into 1-dimensional webs. Patching these local limits together confirms that the stationary varifold $V_\infty$ is indeed a smooth, embedded minimal surface $\Sigma_\infty$, possibly with integer multiplicity.
+\end{enumerate}
+\end{proof}
+
+If one takes $\Lambda$ to be the saturated family generated by the level sets of a Morse function (which always has $m_0(\Lambda) > 0$), this theorem provides an alternative proof of the existence of at least one closed embedded minimal surface in any closed 3-manifold. 
+
+Furthermore, if one restricts the topology of the sweep-outs, the min-max limit inherits topological bounds. Pitts and Rubinstein announced a genus bound for these limits.
+\begin{theorem}[Pitts-Rubinstein Genus Bound]
+If $\{\Sigma^k_{t_k}\}$ is the min-max sequence of the Simon-Smith theorem, and $\Sigma_\infty$ is its smooth minimal limit, then
+\[
+g(\Sigma_\infty) \leq \liminf_{k \to \infty} g(\Sigma^k_{t_k}),
+\]
+where $g(\Sigma)$ denotes the genus.
+\end{theorem}
+This topological control is precisely what makes the Simon-Smith framework so powerful for studying questions like the existence of multiple minimal spheres and tori, which we will explore in the subsequent sections.

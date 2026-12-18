@@ -1,0 +1,10 @@
+{
+  "userIgnoreFilters": [
+    "tools/",
+    "incomplete_notes/",
+    "FRONTIER.md",
+    "README.md"
+  ],
+  "newFileLocation": "folder",
+  "newFileFolderPath": "ClosedGeodesicsHypergraph"
+}
